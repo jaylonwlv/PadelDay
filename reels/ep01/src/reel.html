@@ -1,0 +1,200 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--lime:#D4F04A;--pink:#F59AC0;--ink:#17181A;--paper:#F7F7F2;--muted:#4A4C50}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+body{font-family:"DM Sans",sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden}
+.layer{position:absolute;inset:0}
+/* top label band: below the top 14% (269px) */
+#label{position:absolute;left:70px;right:70px;top:300px;font-family:Fredoka;font-weight:700;font-size:92px;line-height:.98;letter-spacing:-1.5px;text-align:center}
+/* subtitle band: under the action, above the bottom ~35% */
+#subs{position:absolute;left:70px;right:70px;top:1150px;display:flex;justify-content:center}
+#subs .pill{background:rgba(23,24,26,.88);color:#fff;border-radius:28px;padding:16px 28px;font-weight:700;font-size:52px;line-height:1.2;text-align:center;max-width:940px}
+#subs .w{opacity:0} #subs .w.on{opacity:1} #subs .w.now{color:var(--lime)}
+svg{overflow:visible}
+</style></head><body><div id="stage">
+<div class="layer" id="bg"></div>
+<svg class="layer" id="scene" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<div id="label"></div>
+<div id="subs"><div class="pill" id="pill"></div></div>
+</div>
+<script>
+const TL = {"scenes": [{"id": "l1", "start": 0.0, "dur": 3.439, "clip_in": 0.18, "clip_len": 2.589, "voice_at": 0.55}, {"id": "l2", "start": 3.439, "dur": 3.611, "clip_in": 0.1, "clip_len": 3.161, "voice_at": 3.589}, {"id": "l3", "start": 7.05, "dur": 3.825, "clip_in": 0.1, "clip_len": 3.375, "voice_at": 7.2}, {"id": "l4", "start": 10.875, "dur": 3.896, "clip_in": 0.18, "clip_len": 3.446, "voice_at": 11.025}, {"id": "l5", "start": 14.771, "dur": 6.182, "clip_in": 0.18, "clip_len": 5.732, "voice_at": 14.921}, {"id": "l6", "start": 20.954, "dur": 3.782, "clip_in": 0.1, "clip_len": 2.232, "voice_at": 21.104}], "words": [{"scene": 0, "w": "Seven", "t0": 0.604, "t1": 0.746}, {"scene": 0, "w": "a.m.", "t0": 0.889, "t1": 1.104}, {"scene": 0, "w": "booking.", "t0": 1.318, "t1": 1.961}, {"scene": 0, "w": "Four", "t0": 2.032, "t1": 2.104}, {"scene": 0, "w": "players", "t0": 2.246, "t1": 2.461}, {"scene": 0, "w": "expected.", "t0": 2.532, "t1": 3.318}, {"scene": 1, "w": "The", "t0": 3.643, "t1": 3.714}, {"scene": 1, "w": "late", "t0": 3.786, "t1": 4.0}, {"scene": 1, "w": "one.", "t0": 4.071, "t1": 4.536}, {"scene": 1, "w": "Five", "t0": 4.786, "t1": 4.929}, {"scene": 1, "w": "minutes", "t0": 5.0, "t1": 5.214}, {"scene": 1, "w": "away.", "t0": 5.286, "t1": 6.0}, {"scene": 1, "w": "He", "t0": 6.071, "t1": 6.143}, {"scene": 1, "w": "is", "t0": 6.179, "t1": 6.214}, {"scene": 1, "w": "at", "t0": 6.286, "t1": 6.357}, {"scene": 1, "w": "home.", "t0": 6.429, "t1": 6.929}, {"scene": 2, "w": "The", "t0": 7.254, "t1": 7.325}, {"scene": 2, "w": "one", "t0": 7.396, "t1": 7.539}, {"scene": 2, "w": "who", "t0": 7.611, "t1": 7.682}, {"scene": 2, "w": "forgot", "t0": 7.754, "t1": 8.039}, {"scene": 2, "w": "the", "t0": 8.075, "t1": 8.111}, {"scene": 2, "w": "balls.", "t0": 8.182, "t1": 8.932}, {"scene": 2, "w": "Every", "t0": 9.182, "t1": 9.539}, {"scene": 2, "w": "single", "t0": 9.754, "t1": 10.039}, {"scene": 2, "w": "time.", "t0": 10.111, "t1": 10.754}, {"scene": 3, "w": "The", "t0": 11.079, "t1": 11.15}, {"scene": 3, "w": "gear", "t0": 11.221, "t1": 11.436}, {"scene": 3, "w": "one.", "t0": 11.507, "t1": 11.936}, {"scene": 3, "w": "Three", "t0": 12.293, "t1": 12.436}, {"scene": 3, "w": "rackets.", "t0": 12.507, "t1": 13.007}, {"scene": 3, "w": "For", "t0": 13.364, "t1": 13.436}, {"scene": 3, "w": "a", "t0": 13.507, "t1": 13.579}, {"scene": 3, "w": "one-hour", "t0": 13.65, "t1": 13.936}, {"scene": 3, "w": "friendly.", "t0": 14.007, "t1": 14.65}, {"scene": 4, "w": "And", "t0": 14.975, "t1": 15.118}, {"scene": 4, "w": "the", "t0": 15.261, "t1": 15.332}, {"scene": 4, "w": "one", "t0": 15.404, "t1": 15.546}, {"scene": 4, "w": "who", "t0": 15.618, "t1": 15.689}, {"scene": 4, "w": "has", "t0": 15.761, "t1": 15.904}, {"scene": 4, "w": "it", "t0": 15.975, "t1": 16.046}, {"scene": 4, "w": "together.", "t0": 16.118, "t1": 16.796}, {"scene": 4, "w": "Racket", "t0": 17.118, "t1": 17.404}, {"scene": 4, "w": "in", "t0": 17.439, "t1": 17.475}, {"scene": 4, "w": "its", "t0": 17.546, "t1": 17.618}, {"scene": 4, "w": "own", "t0": 17.689, "t1": 17.832}, {"scene": 4, "w": "pocket.", "t0": 17.951, "t1": 18.546}, {"scene": 4, "w": "Laptop", "t0": 18.618, "t1": 18.975}, {"scene": 4, "w": "in", "t0": 19.011, "t1": 19.046}, {"scene": 4, "w": "the", "t0": 19.082, "t1": 19.118}, {"scene": 4, "w": "other.", "t0": 19.189, "t1": 19.832}, {"scene": 4, "w": "Office", "t0": 19.904, "t1": 20.118}, {"scene": 4, "w": "at", "t0": 20.189, "t1": 20.261}, {"scene": 4, "w": "nine.", "t0": 20.404, "t1": 20.761}, {"scene": 5, "w": "Padel", "t0": 21.157, "t1": 21.443}, {"scene": 5, "w": "Day.", "t0": 21.514, "t1": 21.871}, {"scene": 5, "w": "The", "t0": 22.443, "t1": 22.586}, {"scene": 5, "w": "padel", "t0": 22.657, "t1": 22.871}, {"scene": 5, "w": "bag.", "t0": 22.943, "t1": 23.586}], "duration": 24.736, "speed": 1.12};
+const INK="#17181A", LIME="#D4F04A", PINK="#F59AC0", PAPER="#F7F7F2";
+const ease=x=>1-Math.pow(1-Math.min(Math.max(x,0),1),3);
+const back=x=>{x=Math.min(Math.max(x,0),1);const c=1.9,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const clamp=(x,a,b)=>Math.min(Math.max(x,a),b);
+// time (global) of the n-th occurrence of a word (case-insensitive, punctuation ignored) in a scene
+function wt(scene, word, n=1){let k=0;for(const w of TL.words){if(w.scene!==scene)continue;if(w.w.toLowerCase().replace(/[^a-z0-9:-]/g,'')===word){k++;if(k===n)return w.t0}}return TL.scenes[scene].start}
+
+/* ---------- drawing ---------- */
+function pawn(fill, face, o={}){
+  const stroke=o.stroke||INK, sw=7;
+  let eyes='', mouth='', extra='';
+  if(face==='sleepy'){eyes=`<path d="M70 92 q12 8 24 0 M106 92 q12 8 24 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`;mouth=`<path d="M92 118 q8 4 16 0" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+  else if(face==='worried'){eyes=`<circle cx="82" cy="90" r="8" fill="${INK}"/><circle cx="118" cy="90" r="8" fill="${INK}"/><path d="M68 74 l22 6 M132 74 l-22 6" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;mouth=`<ellipse cx="100" cy="122" rx="9" ry="11" fill="${INK}"/>`}
+  else if(face==='eager'){eyes=`<circle cx="82" cy="88" r="9" fill="${INK}"/><circle cx="118" cy="88" r="9" fill="${INK}"/><circle cx="85" cy="85" r="3" fill="#fff"/><circle cx="121" cy="85" r="3" fill="#fff"/>`;mouth=`<path d="M78 112 q22 26 44 0 z" fill="${INK}"/>`}
+  else if(face==='calm'){eyes=`<path d="M70 94 q12 -10 24 0 M106 94 q12 -10 24 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`;mouth=`<path d="M86 116 q14 12 28 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>`}
+  else {eyes=`<circle cx="82" cy="92" r="8" fill="${INK}"/><circle cx="118" cy="92" r="8" fill="${INK}"/>`;mouth=`<path d="M90 118 h20" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`}
+  const eyeCol = fill===INK||fill==='#2C2D31' ? 'rgba(0,0,0,0)' : null;
+  let faceSvg = eyes+mouth;
+  if(fill==='#2C2D31') faceSvg = faceSvg.replaceAll(`fill="${INK}"`,'fill="#fff"').replaceAll(`stroke="${INK}"`,'stroke="#fff"');
+  return `<g>
+    <ellipse cx="100" cy="300" rx="92" ry="14" fill="rgba(0,0,0,.18)"/>
+    <path d="M28 288 q72 -26 144 0 l0 0 q4 -14 -6 -22 q-22 -18 -30 -60 q-6 -34 -2 -52 l-68 0 q4 18 -2 52 q-8 42 -30 60 q-10 8 -6 22 z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+    <rect x="22" y="272" width="156" height="26" rx="13" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+    <ellipse cx="100" cy="152" rx="50" ry="13" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+    <circle cx="100" cy="94" r="54" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+    ${faceSvg}${extra}
+  </g>`;
+}
+function big(x,feetY,inner,sc=1.32){return `<g transform="translate(${x},${feetY}) scale(${sc}) translate(-100,-300)">${inner}</g>`}
+function hand(x,y,fill){return `<circle cx="${x}" cy="${y}" r="17" fill="${fill}" stroke="${INK}" stroke-width="6"/>`}
+function racket(col="#F59AC0"){ // padel racket, viewBox ~ 0..120 x 0..230
+  let holes='';for(let r=0;r<4;r++)for(let c=0;c<3;c++)holes+=`<circle cx="${38+c*22}" cy="${40+r*20}" r="5" fill="${INK}" opacity=".55"/>`;
+  return `<g><path d="M60 4 C112 4 116 40 112 78 C108 112 84 134 72 142 L48 142 C36 134 12 112 8 78 C4 40 8 4 60 4 Z" fill="${col}" stroke="${INK}" stroke-width="6"/>${holes}
+  <rect x="48" y="140" width="24" height="84" rx="8" fill="${INK}"/><rect x="44" y="214" width="32" height="12" rx="6" fill="${INK}"/></g>`;
+}
+function tote(){ // checkered tote, ~ 0..300 x 0..300
+  return `<g>
+   <defs>
+    <pattern id="chk" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#A9C6E8"/><rect width="18" height="18" fill="#7E8DA6"/><rect x="18" y="18" width="18" height="18" fill="#7E8DA6"/></pattern>
+    <pattern id="chkd" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="32" height="32" fill="#B9D2EE"/><rect width="16" height="16" fill="#8796AE"/><rect x="16" y="16" width="16" height="16" fill="#8796AE"/></pattern>
+    <pattern id="strap" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#1F2B4D"/><rect x="5" width="5" height="14" fill="#F3EFE6"/></pattern>
+   </defs>
+   <path d="M88 110 C88 10 132 10 132 110" fill="none" stroke="#1F2B4D" stroke-width="20"/><path d="M88 110 C88 10 132 10 132 110" fill="none" stroke="#F3EFE6" stroke-width="7"/>
+   <path d="M168 110 C168 10 212 10 212 110" fill="none" stroke="#1F2B4D" stroke-width="20"/><path d="M168 110 C168 10 212 10 212 110" fill="none" stroke="#F3EFE6" stroke-width="7"/>
+   <rect x="20" y="100" width="260" height="196" rx="26" fill="url(#chk)" stroke="#1F2B4D" stroke-width="7"/>
+   <g id="pocketHalo"></g>
+   <path id="pocket" d="M70 128 C150 112 214 150 210 214 C206 266 150 290 104 284 C64 278 44 246 48 206 C52 170 40 150 70 128 Z" fill="url(#chkd)" stroke="#1F2B4D" stroke-width="6"/>
+   <g transform="translate(36,78) rotate(-38)"><rect x="-10" y="-46" width="22" height="70" rx="7" fill="#20211F"/><rect x="-14" y="-52" width="30" height="12" rx="6" fill="${LIME}"/></g>
+  </g>`;
+}
+function laptop(){return `<g><rect x="0" y="0" width="200" height="132" rx="12" fill="#C9CCD2" stroke="${INK}" stroke-width="6"/><rect x="14" y="14" width="172" height="100" rx="6" fill="#E9EBEE"/><circle cx="100" cy="122" r="4" fill="${INK}"/></g>`}
+function chip(text,dark){return `<g><rect x="0" y="0" width="${36+text.length*30}" height="74" rx="37" fill="${dark?INK:'#fff'}" stroke="${INK}" stroke-width="5"/>
+  <circle cx="40" cy="37" r="18" fill="none" stroke="${dark?'#fff':INK}" stroke-width="5"/><path d="M40 27 v11 l8 6" stroke="${dark?'#fff':INK}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="70" y="50" font-family="DM Sans" font-weight="700" font-size="38" fill="${dark?'#fff':INK}">${text}</text></g>`}
+function court(){ // padel court band in the action zone (y 640..1120)
+  return `<g>
+   <rect x="0" y="560" width="1080" height="330" fill="#CFE3F2"/>
+   <g stroke="#9BB9D1" stroke-width="5" opacity=".9">${Array.from({length:9},(_,i)=>`<line x1="${60+i*120}" y1="560" x2="${60+i*120}" y2="890"/>`).join('')}<line x1="0" y1="740" x2="1080" y2="740"/></g>
+   <path d="M0 890 L1080 890 L1080 1920 L0 1920 Z" fill="#2E73B8"/>
+   <path d="M-60 1920 L300 890 M1140 1920 L780 890 M0 1010 L1080 1010 M0 1380 L1080 1380" stroke="#fff" stroke-width="7" opacity=".9"/>
+   <rect x="0" y="880" width="1080" height="14" fill="#1F2B4D"/>
+  </g>`;
+}
+function spot(x){return `<ellipse cx="${x}" cy="1076" rx="88" ry="22" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="16 12" opacity=".9"/>`}
+function bed(){return `<g>
+  <rect x="140" y="760" width="800" height="340" rx="40" fill="#5C6FA8"/>
+  <rect x="160" y="740" width="250" height="110" rx="50" fill="#EEF1F8" stroke="${INK}" stroke-width="6"/>
+  <rect x="120" y="1060" width="840" height="60" rx="20" fill="#3A4778"/></g>`}
+function bubble(text){return `<g><rect x="0" y="0" width="${70+text.length*30}" height="104" rx="52" fill="#34C759" stroke="${INK}" stroke-width="6"/>
+  <path d="M60 96 l-26 34 l58 -30 z" fill="#34C759" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="40" y="88" width="70" height="14" fill="#34C759"/>
+  <text x="38" y="68" font-family="DM Sans" font-weight="700" font-size="46" fill="#fff">${text}</text></g>`}
+
+/* ---------- scenes ---------- */
+const BG=["linear-gradient(#FFD6B0,#F7F7F2 34%)","linear-gradient(#26305A,#3A4778)","linear-gradient(#FFF1C9,#F7F7F2 34%)","linear-gradient(#FFF1C9,#F7F7F2 34%)","linear-gradient(#EAF7B8,#F7F7F2 34%)",LIME];
+const LABEL=["THE PADEL FOUR:<br>7 AM BOOKING","THE LATE ONE","FORGOT THE BALLS","THE GEAR ONE","HAS IT TOGETHER",""];
+function idle(u,amp=0.018,sp=2.4){return 1+amp*Math.sin(u*Math.PI*sp)}
+
+function sceneSvg(i,u,D,g){ // g = global time
+  let s='';
+  if(i===0){ // 7 am booking
+    s+=court();
+    [215,425,655,865].forEach((x,k)=>s+=spot(x));
+    s+=`<g transform="translate(760,640)">${chip('6:58',false)}</g>`;
+    const a=ease((u-0.6)/0.7), x=1280+(865-1280)*a;
+    const bob = u>1.3? idle(u) : 1;
+    s+=big(x,1090,`<g transform="translate(0,${300*(1-bob)}) scale(1,${bob})">${pawn(LIME,'calm')}</g>`);
+  }
+  if(i===1){ // late one in bed
+    s+=bed();
+    const br=idle(u,0.025,1.2);
+    s+=`<g transform="translate(250,${652+ (1-br)*120}) rotate(-8 100 150)">${pawn(PINK,'sleepy')}</g>`;
+    s+=`<rect x="140" y="860" width="800" height="250" rx="40" fill="#8EA2DB" stroke="${INK}" stroke-width="6"/>`;
+    for(let k=0;k<3;k++){const z=((u*0.6+k/3)%1);s+=`<text x="${430+z*90}" y="${700-z*170}" font-family="Fredoka" font-weight="700" font-size="${40+z*30}" fill="#fff" opacity="${(1-z).toFixed(2)}">z</text>`}
+    const bt=wt(1,'five')-g; const b=back(( -bt+0.0)/0.35+ (u - (wt(1,'five')-TL.scenes[1].start))/0.35*0 );
+    const p=back((g-wt(1,'five')+0.05)/0.35);
+    if(p>0) s+=`<g transform="translate(560,640) scale(${p})" opacity="${clamp(p,0,1)}">${bubble('5 min away')}</g>`;
+  }
+  if(i===2){ // forgot the balls
+    s+=court();
+    const a=ease(u/0.7); const x=-300+(540+300)*a; const hop=Math.abs(Math.sin(u*Math.PI*4))*(1-a)*60;
+    const shr=clamp((u-1.0)/0.3,0,1); const sway=shr? Math.sin((u-1.0)*Math.PI*2.4)*5*shr:0;
+    s+=big(x,1090-hop,`<g transform="rotate(${sway} 100 300)">${pawn('#B9BBC0','worried')}${shr?hand(-6,200-60*ease(shr),'#B9BBC0')+hand(206,200-60*ease(shr),'#B9BBC0'):''}</g>`);
+    if(shr>0) s+=`<path d="M${x+120} ${720+ (u%0.9)*40} q14 22 0 34 q-14 -12 0 -34 z" fill="#7CC4FF" stroke="${INK}" stroke-width="4" opacity="${clamp(shr,0,1)}"/>`;
+  }
+  if(i===3){ // gear one: three rackets fanned in one hand, brand-new grip in the other
+    s+=court();
+    const a=ease(u/0.9); const x=1250+(470-1250)*a; const rock=Math.sin(u*Math.PI*3.2)*(a<1?7:3);
+    let fan='';
+    for(let k=0;k<3;k++){const wob=Math.sin(u*Math.PI*2.6+k)*3;fan+=`<g transform="translate(214,150) rotate(${-38+k*28+wob}) translate(-60,-226) scale(.78)">${racket(['#F59AC0',LIME,'#7CC4FF'][k])}</g>`}
+    const gp=back((g-wt(3,'friendly')+0.15)/0.35);
+    const grip= gp>0?`<g transform="translate(-70,140) scale(${gp}) rotate(-14)"><rect x="0" y="0" width="124" height="46" rx="10" fill="#fff" stroke="${INK}" stroke-width="5"/><rect x="0" y="0" width="40" height="46" rx="8" fill="${LIME}" stroke="${INK}" stroke-width="5"/><text x="50" y="32" font-family="DM Sans" font-weight="700" font-size="23" fill="${INK}">NEW</text></g>`:'';
+    s+=big(x,1090,`<g transform="rotate(${rock} 100 300)">${pawn('#2C2D31','eager',{stroke:INK})}${fan}${grip}${hand(-4,214,'#2C2D31')}${hand(204,214,'#2C2D31')}</g>`);
+  }
+  if(i===4){ // has it together
+    s+=court();
+    const bob=idle(u,0.012,1.4);
+    s+=big(270,1090,`<g transform="translate(0,${300*(1-bob)}) scale(1,${bob})">${pawn(LIME,'calm')}</g>`);
+    const tIn=ease(u/0.5);
+    s+=`<g transform="translate(${505+ (1-tIn)*560},${712}) scale(1.3)">`;
+    // laptop slides in on "laptop"
+    const lt=clamp((g-wt(4,'laptop'))/0.6,0,1);
+    const ly = -320 + 330*ease(lt);
+    s+= lt>0 ? `<g transform="translate(50,${ly})" opacity="${clamp(lt*3,0,1)}">${laptop()}</g>`:'';
+    s+= tote();
+    // pocket glow on "racket"
+    const rp=clamp((g-wt(4,'racket'))/0.25,0,1)*clamp((wt(4,'laptop')-g)/0.3,0,1);
+    if(rp>0) s+=`<path d="M70 128 C150 112 214 150 210 214 C206 266 150 290 104 284 C64 278 44 246 48 206 C52 170 40 150 70 128 Z" fill="none" stroke="${LIME}" stroke-width="${10+6*Math.sin(u*Math.PI*4)}" opacity="${rp}"/>`;
+    s+=`</g>`;
+    const cp=back(u/0.35);
+    s+=`<g transform="translate(640,630) scale(${cp})">${chip('since 6:55',true)}</g>`;
+  }
+  if(i===5){ // end card
+    const p=back(u/0.45);
+    s+=`<g transform="translate(540,820) scale(${1.3*p}) translate(-150,-150)">${tote()}</g>`;
+  }
+  return s;
+}
+
+/* ---------- subtitles ---------- */
+function subs(g, sceneIdx){
+  const pill=document.getElementById('pill');
+  if(sceneIdx===5){pill.style.visibility='hidden';return}
+  const ws=TL.words.filter(w=>w.scene===sceneIdx);
+  // split into sentences; show the sentence containing the current (or last spoken) word
+  const sents=[];let cur=[];ws.forEach(w=>{cur.push(w);if(/[.!?]$/.test(w.w)){sents.push(cur);cur=[]}});if(cur.length)sents.push(cur);
+  let si=0;sents.forEach((s,k)=>{if(g>=s[0].t0-0.05)si=k});
+  const S=sents[si]; if(!S||g<S[0].t0-0.05){pill.style.visibility='hidden';return}
+  pill.style.visibility='visible';
+  const said=S.filter(w=>g>=w.t0-0.03);pill.innerHTML=said.map((w,k)=>{const now=k===said.length-1&&g<w.t1+0.12;return `<span class="w on${now?' now':''}">${w.w}</span>`}).join(' ');
+}
+
+/* ---------- end card text (word-synced) ---------- */
+function endText(g){
+  const a=g>=wt(5,'padel',1)-0.03, b=g>=wt(5,'padel',2)-0.03;
+  return `<div style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-family:Fredoka;font-weight:700;font-size:96px;letter-spacing:-2px;color:${INK}">
+   <span style="opacity:${a?1:0}">Padel Day</span> <span style="opacity:${b?1:0};background:${INK};color:${LIME};padding:4px 22px;border-radius:24px">padel bag</span></div>`;
+}
+
+window.DURATION=TL.duration;
+window.render=function(g){
+  let i=TL.scenes.findIndex(s=>g>=s.start&&g<s.start+s.dur); if(i<0)i=TL.scenes.length-1;
+  const S=TL.scenes[i], u=g-S.start;
+  document.getElementById('bg').style.background=BG[i];
+  const lab=document.getElementById('label'); lab.innerHTML=LABEL[i]; lab.style.color=(i===1?'#fff':INK);
+  // labels on scenes 2-5 pop in; scene 1 hook is static from frame 0
+  const lp = i===0?1:back(u/0.3); lab.style.transform=`scale(${0.85+0.15*lp})`; lab.style.opacity=i===0?1:clamp(lp,0,1);
+  const sc=document.getElementById('scene');
+  const punch = i===0?1:1.04-0.04*ease(u/0.25);
+  sc.innerHTML=`<g transform="translate(540,960) scale(${punch}) translate(-540,-960)">${sceneSvg(i,u,S.dur,g)}</g>`;
+  subs(g,i);
+  let end=document.getElementById('endtxt'); if(!end){end=document.createElement('div');end.id='endtxt';document.getElementById('stage').appendChild(end)}
+  end.innerHTML = i===5? endText(g):'';
+};
+window.render(0);
+</script></body></html>
