@@ -1,21 +1,233 @@
-{"title":"ep01 'last set' (v2)",
- "caption":"Pov: how my padel partner says 'last set'",
- "beats":[
-  {"id":"b1","start":0,"end":3.2,"clock":"5:30 pm","on_screen":["pip","ribbit"],"positions":{"pip":330,"ribbit":775},"tote_x":120,"holding":{"ribbit":["racket"]},
-   "dialogue":[{"speaker":"ribbit","text":"Last set, I swear","at":0.9,"x":775,"y":690}]},
-  {"id":"b2","start":3.2,"end":6.2,"clock":"6:45 pm","on_screen":["pip","ribbit"],"positions":{"pip":330,"ribbit":775},"tote_x":120,"holding":{"ribbit":["racket"]},
-   "dialogue":[{"speaker":"ribbit","text":"ok LAST last one","at":0.3,"x":740,"y":700,"size":64}]},
-  {"id":"b3","start":6.2,"end":9.6,"clock":"11:40 pm","event":"lights_off","dark":true,"events_shown":["lights_off"],"on_screen":["pip","ribbit"],"positions":{"pip":330,"ribbit":775},"tote_x":120,"holding":{"ribbit":["racket","phone"]},
-   "sounds":[{"name":"click","event":"lights_off","at":0.7}],
-   "dialogue":[{"speaker":"ribbit","text":"one more","at":1.6,"x":775,"y":690,"color":"#fff"}]},
-  {"id":"b4","start":9.6,"end":12.8,"clock":"1:15 am","dark":true,"events_shown":["pip_sleeps"],"on_screen":["pip","ribbit"],"positions":{"pip":150,"ribbit":730},"moves":{"pip":"falls asleep on the tote"},"tote_x":120,"holding":{"ribbit":["racket","phone"]},
-   "sounds":[{"name":"snore","event":"pip_sleeps","at":0.3}],
-   "dialogue":[{"speaker":"ribbit","text":"you're doing great pip","at":0.5,"x":700,"y":680,"size":54,"color":"#fff"}]},
-  {"id":"b5","start":12.8,"end":16.4,"on_screen":["pip","ribbit"],"positions":{"pip":150,"ribbit":775},"tote_x":120,"holding":{"ribbit":["racket"]},"drops":["phone"],"morning":true,
-   "dialogue":[{"speaker":"pip","text":"Wow how many sets?","at":0.5,"x":300,"y":640,"size":56},{"speaker":"ribbit","text":"Hmm.. 7","at":1.9,"x":800,"y":690,"size":82}]},
-  {"id":"b6","start":16.4,"end":18.8,"events_shown":["pip_flops"],"on_screen":["pip","ribbit"],"positions":{"pip":150,"ribbit":775},"tote_x":120,"holding":{"ribbit":["racket"]},
-   "sounds":[{"name":"flop","event":"pip_flops","at":1.2}],
-   "dialogue":[{"speaker":"ribbit","text":"one more?","at":0.25,"x":780,"y":690,"size":70}]},
-  {"id":"logo","start":18.8,"end":20.0,"logo":true}],
- "twist":{"beat":"b5","callback_to":"b1","note":"'last set' at 5:30 pm became 7 sets by sunrise"},
- "ending":{"beat":"b6","callback_to":"b1","type":"callback","note":"Ribbit asks for one more again; Pip flops back asleep on the tote"}}
+{
+ "title": "ep01 'last set' (v3: no outro, no sounds, in-scene tote label)",
+ "caption": "Pov: how my padel partner says 'last set'",
+ "beats": [
+  {
+   "id": "b1",
+   "start": 0,
+   "end": 3.2,
+   "clock": "5:30 pm",
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 330,
+    "ribbit": 775
+   },
+   "tote_x": 120,
+   "holding": {
+    "ribbit": [
+     "racket"
+    ]
+   },
+   "dialogue": [
+    {
+     "speaker": "ribbit",
+     "text": "Last set, I swear",
+     "at": 0.9,
+     "x": 775,
+     "y": 690
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "start": 3.2,
+   "end": 6.2,
+   "clock": "6:45 pm",
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 330,
+    "ribbit": 775
+   },
+   "tote_x": 120,
+   "holding": {
+    "ribbit": [
+     "racket"
+    ]
+   },
+   "dialogue": [
+    {
+     "speaker": "ribbit",
+     "text": "ok LAST last one",
+     "at": 0.3,
+     "x": 740,
+     "y": 700,
+     "size": 64
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "start": 6.2,
+   "end": 9.6,
+   "clock": "11:40 pm",
+   "event": "lights_off",
+   "dark": true,
+   "events_shown": [
+    "lights_off"
+   ],
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 330,
+    "ribbit": 775
+   },
+   "tote_x": 120,
+   "holding": {
+    "ribbit": [
+     "racket",
+     "phone"
+    ]
+   },
+   "dialogue": [
+    {
+     "speaker": "ribbit",
+     "text": "one more",
+     "at": 1.6,
+     "x": 775,
+     "y": 690,
+     "color": "#fff"
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "start": 9.6,
+   "end": 12.8,
+   "clock": "1:15 am",
+   "dark": true,
+   "events_shown": [
+    "pip_sleeps"
+   ],
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 150,
+    "ribbit": 730
+   },
+   "moves": {
+    "pip": "falls asleep on the tote"
+   },
+   "tote_x": 120,
+   "holding": {
+    "ribbit": [
+     "racket",
+     "phone"
+    ]
+   },
+   "dialogue": [
+    {
+     "speaker": "ribbit",
+     "text": "you're doing great pip",
+     "at": 0.5,
+     "x": 700,
+     "y": 680,
+     "size": 54,
+     "color": "#fff"
+    }
+   ]
+  },
+  {
+   "id": "b5",
+   "start": 12.8,
+   "end": 16.4,
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 150,
+    "ribbit": 775
+   },
+   "tote_x": 120,
+   "holding": {
+    "ribbit": [
+     "racket"
+    ]
+   },
+   "drops": [
+    "phone"
+   ],
+   "morning": true,
+   "dialogue": [
+    {
+     "speaker": "pip",
+     "text": "Wow how many sets?",
+     "at": 0.5,
+     "x": 300,
+     "y": 640,
+     "size": 56
+    },
+    {
+     "speaker": "ribbit",
+     "text": "Hmm.. 7",
+     "at": 1.9,
+     "x": 800,
+     "y": 690,
+     "size": 82
+    }
+   ]
+  },
+  {
+   "id": "b6",
+   "start": 16.4,
+   "end": 18.8,
+   "events_shown": [
+    "pip_flops"
+   ],
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 150,
+    "ribbit": 775
+   },
+   "tote_x": 120,
+   "holding": {
+    "ribbit": [
+     "racket"
+    ]
+   },
+   "dialogue": [
+    {
+     "speaker": "ribbit",
+     "text": "one more?",
+     "at": 0.25,
+     "x": 780,
+     "y": 690,
+     "size": 70
+    }
+   ],
+   "labels": [
+    {
+     "text": "↓ pip’s tote · link in bio",
+     "at": 1.45,
+     "x": 290,
+     "y": 800,
+     "size": 48
+    }
+   ]
+  }
+ ],
+ "twist": {
+  "beat": "b5",
+  "callback_to": "b1",
+  "note": "'last set' at 5:30 pm became 7 sets by sunrise"
+ },
+ "ending": {
+  "beat": "b6",
+  "callback_to": "b1",
+  "type": "callback",
+  "note": "Ribbit asks for one more again; Pip flops back asleep on the tote; ends on the flop and loops straight back to 'Last set, I swear'"
+ }
+}

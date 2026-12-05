@@ -25,7 +25,7 @@ def check(spec):
             continue
         if not 1.5 <= d <= 4.5: errs.append(f"F2 beat {b['id']} is {d}s (need 1.5-4.5)")
         on = set(b.get("on_screen", []))
-        texts = len(b.get("dialogue", [])) + (1 if b.get("clock") else 0)
+        texts = len(b.get("dialogue", [])) + len(b.get("labels", [])) + (1 if b.get("clock") else 0)
         if texts > 2: errs.append(f"F3 beat {b['id']} has {texts} pieces of text (max 2)")
         for ln in b.get("dialogue", []):
             if ln["speaker"] not in on: errs.append(f"C3 {ln['speaker']} talks in {b['id']} but isn't on screen")

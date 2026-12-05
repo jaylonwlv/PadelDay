@@ -82,7 +82,10 @@ window.render=function(t,frame){
     s+=char(pip,pos.pip+20+f*12,FLOOR-102+f*6,expr,1.3,'',f*16,1-0.34*f);   // squash forward onto the tote
     if(u>1.5) s+=zzz(pos.pip+150,FLOOR-220,u-1.5);
   }
-  if(!B.logo){ for(const ln of (B.dialogue||[])) s+=say(ln,u,night); }
+  if(!B.logo){ for(const ln of (B.dialogue||[])) s+=say(ln,u,night);
+    for(const lb of (B.labels||[])){ const p=back((u-lb.at)/0.3); if(p>0){ // small handwritten note beside the tote, with a little arrow
+      s+=`<g transform="translate(${lb.x},${lb.y}) scale(${p}) translate(${-lb.x},${-lb.y})"><text x="${lb.x}" y="${lb.y}" text-anchor="middle" font-family="Patrick Hand" font-size="${lb.size||46}" fill="#222">${lb.text}</text>
+</g>`; } } }
   else { s+=tote(SPEC.beats[bi-1].tote_x); }
   s+=`</g></g>`;
   document.getElementById('s').innerHTML=s;
