@@ -1,0 +1,17 @@
+{"title":"ep01 'last set' as first rendered (v1, for the record)",
+ "caption":"Pov: how my padel partner says 'last set'",
+ "beats":[
+  {"id":"b1","start":0,"end":3.2,"clock":"5:30 pm","on_screen":["pip","ribbit"],"positions":{"pip":300,"ribbit":775},"net_x":540,"tote_x":100,"holding":{"ribbit":["racket"]},
+   "dialogue":[{"speaker":"ribbit","text":"Last set, I swear"},{"speaker":"pip","text":"ok!"}]},
+  {"id":"b2","start":3.2,"end":6.2,"clock":"8:00 pm","on_screen":["pip","ribbit"],"positions":{"pip":300,"ribbit":775},"net_x":540,"tote_x":100,"holding":{"ribbit":["racket"]},
+   "dialogue":[{"speaker":"ribbit","text":"ok LAST last one"},{"speaker":"pip","text":"..."}]},
+  {"id":"b3","start":6.2,"end":9.6,"clock":"11:40 pm","event":"lights_off","dark":true,"on_screen":["pip","ribbit"],"positions":{"pip":300,"ribbit":775},"net_x":540,"tote_x":100,"holding":{"ribbit":["racket","phone"]},
+   "dialogue":[{"speaker":"ribbit","text":"one more"}]},
+  {"id":"b4","start":9.6,"end":12.8,"clock":"1:15 am","dark":true,"on_screen":["pip","ribbit"],"positions":{"pip":255,"ribbit":730},"net_x":540,"tote_x":250,"holding":{"ribbit":["racket","phone"]},
+   "dialogue":[{"speaker":"ribbit","text":"you're doing great pip"}]},
+  {"id":"b5","start":12.8,"end":16.6,"clock":"7:02 am","next_day":true,"on_screen":["pip","ribbit"],"positions":{"pip":255,"ribbit":775},"net_x":540,"tote_x":250,"holding":{"ribbit":["racket"]},
+   "dialogue":[{"speaker":"pip","text":"Wow how many sets?"},{"speaker":"ribbit","text":"Hmm.. 7"}]},
+  {"id":"b6","start":16.6,"end":18.4,"on_screen":["pip","ribbit"],"positions":{"pip":430,"ribbit":630},"tote_x":250,"holding":{}},
+  {"id":"logo","start":18.4,"end":19.6,"logo":true}],
+ "twist":{"beat":"b5","callback_to":"b1"},
+ "ending":{"beat":"b6","type":"hug"}}
