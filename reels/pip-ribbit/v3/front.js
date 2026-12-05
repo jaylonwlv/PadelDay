@@ -35,7 +35,7 @@ function frontNet(){const a=P(-5,0.92,0),b=P(5,0.92,0),c=P(0,0.88,0),f=P(0,0,0);
  return `${m}<path d="M${a.x} ${a.y} Q540 ${c.y+8} ${b.x} ${b.y}" stroke="#fff" stroke-width="26" fill="none"/><path d="M${a.x} ${a.y} Q540 ${c.y+8} ${b.x} ${b.y}" stroke="#1D2633" stroke-width="3" fill="none" transform="translate(0,14)"/>`}
 // ---- characters ----
 // st: {who,X,Z,tilt,lift,sx,sy,expr,lx,ly,hand:[x,y],rk (racket rot),off:[x,y]|null,side}
-const CS=74; // character units per metre (cartoon scale)
+var CS=74; // character units per metre (cartoon scale)
 const RCOL={pip:'#7CC4FF',ribbit:'#FF9F43'};
 function frontChar(st){const p=P(st.X,0,st.Z),s=p.k/CS,fn=st.who==='pip'?pip:ribbit,side=st.side,shY=st.who==='pip'?-62:-60;
  const sh=[side*102,shY],os=[-side*102,shY],h=st.hand,o=st.off||[-side*132,-34];

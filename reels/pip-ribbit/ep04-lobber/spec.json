@@ -1,0 +1,21 @@
+{
+ "title": "ep04 'the guy who only lobs'",
+ "caption": "Pov: you're playing the guy who only lobs",
+ "caption_html": "Pov: you’re playing<br>the guy who only lobs",
+ "padel_cues": ["enclosed_court", "lob", "glass_rebound", "drop_shot"],
+ "beats": [
+  {"id": "b1", "start": 0, "end": 3.6, "sky": "day", "on_screen": ["pip", "ribbit"], "holding": {"pip": ["pip_racket"], "ribbit": ["ribbit_racket"]}, "tote_x": -4.2,
+   "actions": ["ready_at_the_net", "lob", "backpedal", "glass_rebound", "pip_returns", "run_back_to_the_net"]},
+  {"id": "b2", "start": 3.6, "end": 7.4, "sky": "day", "on_screen": ["pip", "ribbit"], "holding": {"pip": ["pip_racket"], "ribbit": ["ribbit_racket"]}, "tote_x": -4.2,
+   "actions": ["lob", "backpedal", "glass_rebound", "ribbit_returns", "run_back_to_the_net", "sweat"]},
+  {"id": "b3", "start": 7.4, "end": 10.6, "sky": "day", "on_screen": ["pip", "ribbit"], "holding": {"pip": ["pip_racket"], "ribbit": ["ribbit_racket"]}, "tote_x": -4.2,
+   "actions": ["lob", "slow_backpedal", "glass_rebound", "pip_returns", "only_make_it_to_midcourt", "pant"]},
+  {"id": "b4", "start": 10.6, "end": 13.8, "sky": "day", "on_screen": ["pip", "ribbit"], "holding": {"pip": ["pip_racket"], "ribbit": ["ribbit_racket"]}, "tote_x": -4.2,
+   "actions": ["look_at_each_other", "nod", "walk_back_to_the_glass", "smug_ready"]},
+  {"id": "b5", "start": 13.8, "end": 18.0, "sky": "day", "on_screen": ["pip", "ribbit"], "holding": {"pip": ["pip_racket"], "ribbit": ["ribbit_racket"]}, "tote_x": -4.2,
+   "actions": ["drop_shot", "ball_dies_by_the_net", "ribbit_two_useless_steps", "slide_down_the_glass", "stare_at_camera"]}
+ ],
+ "twist": {"beat": "b5", "callback_to": "b4", "note": "they finally camp at the back glass to beat the lobs, so he plays a drop shot just over the net"},
+ "ending": {"beat": "b5", "callback_to": "b1", "note": "they started eager at the net and end slumped against the back glass, as far from the ball as possible"},
+ "preview_times": [0.3, 0.9, 1.5, 2.1, 3.3, 5.0, 5.85, 8.8, 9.5, 10.9, 13.0, 14.3, 14.8, 15.3, 17.5]
+}
