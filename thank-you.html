@@ -97,12 +97,7 @@
       window.pdTrack("Subscribe", { value: Number(drop.price), currency: cfg.currency, predicted_ltv: Number(drop.price) * Number(drop.perYear || 6), content_ids: ["grip-club"] }, { eventID: "subscribe_" + id });
     } else {
       // Fallback when the browser lost the order (e.g. checkout finished on another device).
-      // The Stripe redirect can say what was bought with ?item=white|black|both; otherwise the color is unknown.
-      var order = item === "both"
-        ? { value: Number(cfg.bothPrice), ids: ["racket-backpack-white", "racket-backpack-black"], n: 2 }
-        : item === "white" || item === "black"
-          ? { value: Number(cfg.price), ids: ["racket-backpack-" + item], n: 1 }
-          : { value: Number(cfg.price), ids: ["racket-backpack-white", "racket-backpack-black"], n: 1 };
+      var order = { value: Number(cfg.price), ids: ["padel-tote"], n: 1 };
       if (stored && stored.type !== "subscription") order = stored;
       window.pdTrack("Purchase", { value: order.value, currency: cfg.currency, content_ids: order.ids, content_type: "product", num_items: order.n || 1 }, { eventID: "purchase_" + id });
     }

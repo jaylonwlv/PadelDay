@@ -1,5 +1,4 @@
 product_id,SKU（your product SKU）,Supplier_url（Optional）,SKU（Supplier SKU）（Optional）
-PD-BAG,PD-BAG-WHITE,,
-PD-BAG,PD-BAG-BLACK,,
+PD-TOTE,PD-TOTE-CHECKER,https://www.aliexpress.us/item/3256812669913818.html,
 PD-GRIP,PD-GRIP-WHITE,,
 PD-GRIP,PD-GRIP-BLACK,,

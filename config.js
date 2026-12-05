@@ -6,17 +6,11 @@ window.PADEL_DAY = {
   price: 78,
   currency: "USD",
 
-  // One Stripe Payment Link per color (Stripe Dashboard > Payment Links).
-  // Leave empty until you have them; the buy button will say checkout isn't connected yet.
+  // Stripe Payment Link for the tote (Stripe Dashboard > Payment Links).
+  // Leave empty until you have it; the buy button will say checkout isn't connected yet.
   stripeLinks: {
-    white: "https://buy.stripe.com/7sYaEX8020Pp2rH3eO8k800",
-    black: "https://buy.stripe.com/cNi3cva8a55F0jz5mW8k801",
-    // Both bags in one order, priced at bothPrice. The "Both" option only shows once this is set.
-    both: "https://buy.stripe.com/3cIcN53JMdCbgix7v48k803",
+    bag: "https://buy.stripe.com/7sYaEX8020Pp2rH3eO8k800",
   },
-
-  // Price for both bags together (white + black). Must match the "both" Payment Link.
-  bothPrice: 148,
 
   // Grip Club subscription: fresh overgrips on a schedule. The section stays hidden until link is set.
   // name is what the site calls it everywhere; keep it the same as the Stripe product name.
@@ -44,7 +38,7 @@ window.PADEL_DAY = {
   metaPixelId: "1815248366151803",
 
   // Shipping estimate shown on the page, e.g. "7–14 business days".
-  shippingTime: "7–18 days",
+  shippingTime: "14–21 days",
 
   // Where customers can reach you.
   contactEmail: "jaylonw.lv@gmail.com",

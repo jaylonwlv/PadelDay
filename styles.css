@@ -130,6 +130,7 @@ a { color: inherit; }
   line-height: 1.02; letter-spacing: -1px; margin: 0 0 24px; max-width: 18ch;
 }
 .fit-list { margin: 0; display: grid; gap: 0; }
+.fit-specs { margin: 28px 0 0; font-size: 15px; color: var(--muted); }
 .fit-list > div { padding: 18px 0; border-top: 2px solid var(--ink); display: grid; gap: 4px; }
 .fit-list dt { font-family: var(--display); font-weight: 600; font-size: 24px; }
 .fit-list dd { margin: 0; color: var(--muted); max-width: 52ch; }
