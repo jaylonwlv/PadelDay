@@ -2,22 +2,137 @@
  "title": "ep03 'the ball goes down the middle'",
  "caption": "Pov: the ball goes down the middle",
  "caption_html": "Pov: the ball goes<br>down the middle",
- "padel_cues": ["enclosed_court", "glass_rebound", "underhand_serve"],
- "beats": [
-  {"id": "b1", "start": 0, "end": 4.2, "sky": "day", "on_screen": ["pip", "ribbit"],
-   "holding": {"pip": ["pip_racket"], "ribbit": ["ribbit_racket"]}, "tote_x": -4.15,
-   "actions": ["split_step", "ball_through_the_middle", "both_twitch_then_leave_it", "glass_rebound", "both_leave_it_again", "slow_look", "racket_point_blame"]},
-  {"id": "b2", "start": 4.2, "end": 7.4, "sky": "day", "on_screen": ["pip", "ribbit"],
-   "holding": {"pip": ["pip_racket"], "ribbit": ["ribbit_racket"]}, "tote_x": -4.15,
-   "actions": ["both_lunge", "racket_clash", "ball_under_the_rackets", "glass_rebound", "both_fall_dizzy"]},
-  {"id": "b3", "start": 7.4, "end": 10.6, "sky": "day", "on_screen": ["pip", "ribbit"],
-   "holding": {"pip": ["pip_racket"], "ribbit": ["ribbit_racket"]}, "tote_x": -4.15,
-   "actions": ["get_up", "nod", "shuffle_into_the_middle", "squish", "underhand_serve"]},
-  {"id": "b4", "start": 10.6, "end": 14.6, "sky": "day", "on_screen": ["pip", "ribbit"],
-   "holding": {"pip": ["pip_racket"], "ribbit": ["ribbit_racket"]}, "tote_x": -4.15,
-   "actions": ["return_to_the_open_side", "glass_rebound", "side_glass", "ball_lands_in_the_tote", "slow_look", "stare_at_camera"]}
+ "padel_cues": [
+  "enclosed_court",
+  "glass_rebound",
+  "underhand_serve"
  ],
- "twist": {"beat": "b4", "callback_to": "b3", "note": "they fixed the middle by both standing in it, so the ball goes to the side nobody is covering"},
- "ending": {"beat": "b4", "callback_to": "b1", "note": "the same slow look at each other as b1; the only thing that covered the corner was the tote"},
- "preview_times": [0.2, 0.95, 1.4, 2.8, 3.5, 4.6, 4.95, 5.6, 8.0, 9.0, 9.7, 11.5, 12.3, 12.7, 13.3, 14.2]
+ "beats": [
+  {
+   "id": "b1",
+   "start": 0,
+   "end": 4.2,
+   "sky": "day",
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "holding": {
+    "pip": [
+     "pip_racket"
+    ],
+    "ribbit": [
+     "ribbit_racket"
+    ]
+   },
+   "tote_x": -4.15,
+   "actions": [
+    "split_step",
+    "ball_through_the_middle",
+    "both_twitch_then_leave_it",
+    "glass_rebound",
+    "both_leave_it_again",
+    "slow_look",
+    "racket_point_blame"
+   ]
+  },
+  {
+   "id": "b2",
+   "start": 4.2,
+   "end": 7.4,
+   "sky": "day",
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "holding": {
+    "pip": [
+     "pip_racket"
+    ],
+    "ribbit": [
+     "ribbit_racket"
+    ]
+   },
+   "tote_x": -4.15,
+   "actions": [
+    "both_lunge",
+    "racket_clash",
+    "ball_under_the_rackets",
+    "glass_rebound",
+    "both_fall_dizzy"
+   ]
+  },
+  {
+   "id": "b3",
+   "start": 7.4,
+   "end": 10.6,
+   "sky": "day",
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "holding": {
+    "pip": [
+     "pip_racket"
+    ],
+    "ribbit": [
+     "ribbit_racket"
+    ]
+   },
+   "tote_x": -4.15,
+   "actions": [
+    "get_up",
+    "nod",
+    "shuffle_into_the_middle",
+    "squish",
+    "underhand_serve"
+   ]
+  },
+  {
+   "id": "b4",
+   "start": 10.6,
+   "end": 14.6,
+   "sky": "day",
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "holding": {
+    "pip": [
+     "pip_racket"
+    ],
+    "ribbit": [
+     "ribbit_racket"
+    ]
+   },
+   "tote_x": -4.15,
+   "actions": [
+    "return_to_the_open_side",
+    "glass_rebound",
+    "side_glass",
+    "slow_look",
+    "shuffle_back_apart"
+   ]
+  }
+ ],
+ "twist": {
+  "beat": "b4",
+  "callback_to": "b3",
+  "note": "they fixed the middle by both standing in it, so the ball goes to the wide-open side Ribbit just left"
+ },
+ "ending": {
+  "beat": "b4",
+  "callback_to": "b1",
+  "note": "the same slow look as b1, then they shuffle back to their starting spots: the video loops straight into the next ball down the middle"
+ },
+ "preview_times": [
+  11.0,
+  11.5,
+  11.9,
+  12.3,
+  12.8,
+  13.2,
+  13.8,
+  14.5
+ ]
 }

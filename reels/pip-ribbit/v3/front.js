@@ -47,7 +47,7 @@ function frontChar(st){const p=P(st.X,0,st.Z),s=p.k/CS,fn=st.who==='pip'?pip:rib
 function charHead(st){const p=P(st.X,0,st.Z),s=p.k/CS,hy=st.who==='pip'?-190:-215,a=(st.tilt||0)*Math.PI/180;return{x:p.x+Math.sin(a)*-hy*s,y:p.y-(st.lift||0)*p.k+Math.cos(a)*hy*s,s}}
 // ---- ball in 3D: waypoints {t,X,Y,Z,h,k} with k = bounce|glass|sideglass|hit|plop ----
 function ball3(path,t){if(t<path[0].t||t>path[path.length-1].t)return null;for(let i=0;i<path.length-1;i++){const a=path[i],b=path[i+1];if(t<=b.t){const u=(t-a.t)/(b.t-a.t);return{X:lerp(a.X,b.X,u),Y:lerp(a.Y,b.Y,u)+(a.h||0)*4*u*(1-u),Z:lerp(a.Z,b.Z,u)}}}return null}
-const BR=0.17;
+const BR=0.22;
 function ballFx(path,t){let s='';for(const w of path){const d=t-w.t;if(d<0)continue;const p=P(w.X,w.Y,w.Z);
  if(w.k==='glass'&&d<0.45){const u=d/0.45;for(const j of[0,1]){const r=(0.15+0.7*u+j*0.2)*p.k;s+=`<circle cx="${p.x}" cy="${p.y}" r="${r}" fill="none" stroke="#fff" stroke-width="${6*(1-u)+1}" opacity="${(1-u)*(j?0.5:0.9)}"/>`}}
  if(w.k==='sideglass'&&d<0.45){const u=d/0.45,r=(0.15+0.6*u)*p.k;s+=`<ellipse cx="${p.x}" cy="${p.y}" rx="${r*0.35}" ry="${r}" fill="none" stroke="#fff" stroke-width="${6*(1-u)+1}" opacity="${1-u}"/>`}
