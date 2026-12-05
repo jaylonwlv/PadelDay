@@ -15,7 +15,8 @@ def check(spec):
     if not 4 <= len(story) <= 7: errs.append(f"F2 {len(story)} story beats (need 4-7)")
     total = beats[-1]["end"]
     if not 12 <= total <= 24: errs.append(f"F2 total {total}s (need 12-24)")
-    prev_end = 0; prev_clock = None; day = 0; dark = False; tote_x = None; props = {}
+    prev_end = 0; prev_clock = None; day = 0; prev_sky = -1
+    SKYR = {'day': 0, 'sunset': 1, 'night': 2, 'late': 3, 'sunrise': 4}; dark = False; tote_x = None; props = {}
     for i, b in enumerate(beats):
         d = round(b["end"] - b["start"], 3)
         if abs(b["start"] - prev_end) > 1e-6: errs.append(f"F2 beat {b['id']} doesn't start where the last one ended")
@@ -25,6 +26,14 @@ def check(spec):
             continue
         if not 1.5 <= d <= 4.5: errs.append(f"F2 beat {b['id']} is {d}s (need 1.5-4.5)")
         on = set(b.get("on_screen", []))
+        if not b.get("actions"): errs.append(f"A1 beat {b['id']} has no animated action (every beat must move)")
+        if "sky" in b:
+            r = SKYR[b["sky"]]
+            if r < prev_sky: errs.append(f"L3 the sky goes back in time at {b['id']}")
+            prev_sky = r
+            nightsky = b["sky"] in ("night", "late")
+            if nightsky and not b.get("dark"): errs.append(f"L4 {b['id']} has a night sky but isn't dark")
+            if b.get("dark") and not nightsky: errs.append(f"L4 {b['id']} is dark under a {b['sky']} sky")
         texts = len(b.get("dialogue", [])) + len(b.get("labels", [])) + (1 if b.get("clock") else 0)
         if texts > 2: errs.append(f"F3 beat {b['id']} has {texts} pieces of text (max 2)")
         for ln in b.get("dialogue", []):
@@ -58,6 +67,14 @@ def check(spec):
             if s.get("event") not in (b.get("events_shown") or []): errs.append(f"L5 sound '{s['name']}' in {b['id']} has no visible event")
         for f in b.get("tote_feature", []):
             if f not in FEATURES: errs.append(f"F5 '{f}' isn't a real tote feature")
+    lines = sum(len(b.get("dialogue", [])) for b in beats)
+    if lines > 2: errs.append(f"W1 {lines} dialogue lines: tell the story visually (max 2)")
+    CUES = {"glass_rebound", "underhand_serve", "net_volley", "smash", "bandeja", "enclosed_court"}
+    cues = set(spec.get("padel_cues", [])); acted = {a for b in story for a in b.get("actions", [])}
+    if "enclosed_court" not in cues or len(cues & CUES) < 3:
+        errs.append("P1 not recognisably padel: show the enclosed glass court plus at least 2 padel actions")
+    for c in cues - {"enclosed_court"}:
+        if c not in acted: errs.append(f"P1 padel cue '{c}' is claimed but no beat acts it out")
     sounds = sum(len(b.get("sounds", [])) for b in beats)
     if sounds > 3: errs.append(f"F4 {sounds} sound effects (max 3)")
     ids = [b["id"] for b in story]

@@ -1,0 +1,186 @@
+{
+ "title": "ep01 'last set' (v4: playing padel, wordless, fixed frame)",
+ "caption": "Pov: how my padel partner says 'last set'",
+ "caption_html": "Pov: how my padel partner<br>says 'last set'",
+ "padel_cues": [
+  "enclosed_court",
+  "glass_rebound",
+  "net_volley",
+  "smash"
+ ],
+ "beats": [
+  {
+   "id": "b1",
+   "start": 0,
+   "end": 4.5,
+   "sky": "day",
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 270,
+    "ribbit": 620
+   },
+   "net_x": 800,
+   "tote_x": 120,
+   "holding": {
+    "pip": [
+     "pip_racket"
+    ],
+    "ribbit": [
+     "ribbit_racket"
+    ]
+   },
+   "actions": [
+    "rally",
+    "glass_rebound",
+    "net_volley",
+    "finger_up"
+   ]
+  },
+  {
+   "id": "b2",
+   "start": 4.5,
+   "end": 8.5,
+   "sky": "sunset",
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 270,
+    "ribbit": 620
+   },
+   "net_x": 800,
+   "tote_x": 120,
+   "holding": {
+    "pip": [
+     "pip_racket"
+    ],
+    "ribbit": [
+     "ribbit_racket"
+    ]
+   },
+   "actions": [
+    "smash",
+    "finger_up",
+    "pip_slumps"
+   ]
+  },
+  {
+   "id": "b3",
+   "start": 8.5,
+   "end": 12.4,
+   "sky": "night",
+   "dark": true,
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 270,
+    "ribbit": 620
+   },
+   "net_x": 800,
+   "tote_x": 120,
+   "holding": {
+    "pip": [
+     "pip_racket"
+    ],
+    "ribbit": [
+     "ribbit_racket"
+    ]
+   },
+   "actions": [
+    "glass_rebound",
+    "pip_misses_and_gets_bonked",
+    "finger_up"
+   ]
+  },
+  {
+   "id": "b4",
+   "start": 12.4,
+   "end": 16.1,
+   "sky": "late",
+   "dark": true,
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 270,
+    "ribbit": 620
+   },
+   "net_x": 800,
+   "tote_x": 120,
+   "holding": {
+    "pip": [
+     "pip_racket"
+    ],
+    "ribbit": [
+     "ribbit_racket"
+    ]
+   },
+   "actions": [
+    "glass_rebound",
+    "ribbit_rallies_alone_off_the_glass",
+    "pip_asleep_standing"
+   ]
+  },
+  {
+   "id": "b5",
+   "start": 16.1,
+   "end": 19.6,
+   "sky": "sunrise",
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 140,
+    "ribbit": 620
+   },
+   "moves": {
+    "pip": "fell asleep on the tote"
+   },
+   "net_x": 800,
+   "tote_x": 120,
+   "holding": {
+    "ribbit": [
+     "ribbit_racket"
+    ]
+   },
+   "drops": [
+    "pip_racket"
+   ],
+   "actions": [
+    "sunrise",
+    "finger_up",
+    "ribbit_bounces"
+   ]
+  }
+ ],
+ "twist": {
+  "beat": "b5",
+  "callback_to": "b1",
+  "note": "the sun is up and Ribbit is still holding up one finger"
+ },
+ "ending": {
+  "beat": "b5",
+  "callback_to": "b1",
+  "note": "Pip asleep on her tote; the 'one more' finger from b1 is still up. Loops to the start."
+ },
+ "preview_times": [
+  0,
+  1.6,
+  3.35,
+  4.1,
+  5.9,
+  7.4,
+  10.4,
+  11.6,
+  13.6,
+  17.8
+ ]
+}

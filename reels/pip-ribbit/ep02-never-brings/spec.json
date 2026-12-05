@@ -1,0 +1,180 @@
+{
+ "title": "ep02 'never brings anything'",
+ "caption": "Pov: my padel partner never brings anything",
+ "caption_html": "Pov: my padel partner<br>never brings anything",
+ "padel_cues": [
+  "enclosed_court",
+  "underhand_serve",
+  "glass_rebound"
+ ],
+ "beats": [
+  {
+   "id": "b1",
+   "start": 0,
+   "end": 3.8,
+   "sky": "day",
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 230,
+    "ribbit": 560
+   },
+   "net_x": 800,
+   "tote_x": 90,
+   "holding": {
+    "pip": [
+     "pip_racket"
+    ],
+    "ribbit": [
+     "ribbit_racket"
+    ]
+   },
+   "tote_feature": [
+    "racket pocket"
+   ],
+   "actions": [
+    "ribbit_pats_empty_pockets",
+    "racket_from_racket_pocket",
+    "catch"
+   ]
+  },
+  {
+   "id": "b2",
+   "start": 3.8,
+   "end": 8.3,
+   "sky": "day",
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 230,
+    "ribbit": 560
+   },
+   "net_x": 800,
+   "tote_x": 90,
+   "holding": {
+    "pip": [
+     "pip_racket"
+    ],
+    "ribbit": [
+     "ribbit_racket"
+    ]
+   },
+   "tote_feature": [
+    "main compartment"
+   ],
+   "actions": [
+    "ball_from_main_compartment",
+    "underhand_serve",
+    "lob_return",
+    "glass_rebound"
+   ]
+  },
+  {
+   "id": "b3",
+   "start": 8.3,
+   "end": 11.8,
+   "sky": "day",
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 230,
+    "ribbit": 560
+   },
+   "net_x": 800,
+   "tote_x": 90,
+   "holding": {
+    "pip": [
+     "pip_racket"
+    ],
+    "ribbit": [
+     "ribbit_racket",
+     "bottle"
+    ]
+   },
+   "tote_feature": [
+    "side bottle pocket"
+   ],
+   "actions": [
+    "pip_returns_off_the_glass",
+    "ribbit_pants",
+    "bottle_from_side_pocket",
+    "drink"
+   ]
+  },
+  {
+   "id": "b4",
+   "start": 11.8,
+   "end": 16.0,
+   "sky": "day",
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "positions": {
+    "pip": 230,
+    "ribbit": 90
+   },
+   "moves": {
+    "ribbit": "climbs into the tote"
+   },
+   "net_x": 800,
+   "tote_x": 90,
+   "holding": {
+    "pip": [
+     "pip_racket"
+    ]
+   },
+   "drops": [
+    "ribbit_racket",
+    "bottle"
+   ],
+   "tote_feature": [
+    "main compartment"
+   ],
+   "actions": [
+    "yawn",
+    "ribbit_jumps_into_tote",
+    "pip_stares"
+   ],
+   "labels": [
+    {
+     "text": "↓ pip’s tote · link in bio",
+     "at": 2.5,
+     "x": 262,
+     "y": 905,
+     "size": 54
+    }
+   ]
+  }
+ ],
+ "twist": {
+  "beat": "b4",
+  "callback_to": "b1",
+  "note": "he borrowed everything in the tote, so finally he borrows the tote itself"
+ },
+ "ending": {
+  "beat": "b4",
+  "callback_to": "b1",
+  "note": "Ribbit asleep inside Pip's tote; Pip resigned. Loops to Ribbit arriving empty-handed."
+ },
+ "preview_times": [
+  0,
+  1.0,
+  2.4,
+  3.1,
+  4.9,
+  5.8,
+  6.3,
+  8.1,
+  9.7,
+  11,
+  12.9,
+  14.8
+ ]
+}

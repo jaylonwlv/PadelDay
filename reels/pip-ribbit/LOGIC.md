@@ -24,5 +24,12 @@ A render script must refuse to run on a spec that fails.
 - **F4.** Sound is minimal: at most 3 effects, each tied to a visible event on its beat. No voices. (Checked.)
 - **F5.** Product honesty: the tote may only show real features: racket pocket, laptop sleeve, main compartment, inner zip pocket, side bottle pocket, crossbody strap. (Checked when `tote_feature` is used.)
 
+## Animation and padel (added after the first pilots)
+- **A1. Every beat moves.** Each story beat lists its `actions`; no beat is a static hold. Characters swing with a backswing, contact and follow-through, and the ball travels on real arcs with bounces. (Checked.)
+- **P1. Recognisably padel in the first second.** Every episode shows the enclosed court (glass back wall, fence, net) plus at least two real padel actions: ball off the back glass, underhand serve after a bounce, a volley at the net, a smash or a bandeja. Each claimed action must be acted out in a beat. (Checked.)
+- **W1. Told visually, like "Pov: making pasta".** At most 2 dialogue lines in the whole episode; gestures carry the story. No sound effects; music is added at upload. (Checked.)
+- **V1. One fixed frame.** The camera never moves; time and story change through the sky, props and poses. Beat changes that skip time use a quick dip to white. (Review.)
+- **L3/L4 also apply to the sky.** The sky only moves forward (day, sunset, night, late, sunrise) and night skies are dark. (Checked.)
+
 ## For ideas (before a spec exists)
 Write every idea as: **caption → setup → escalation → twist (calls back to what?) → ending (motivated by what?) → props and where they live.** If the "motivated by" box is empty, the idea isn't ready.
