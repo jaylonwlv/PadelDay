@@ -9,7 +9,7 @@ Everything you need to change is in `config.js`:
 - `stripeLinks.bag`: the Stripe Payment Link for the checkered tote (step 2)
 - `gripClub`: the Grip Club overgrip subscription (step 2). Hidden until `gripClub.link` is set; `gripClub.name` renames it everywhere on the site.
 - `manageSubscriptionLink`: Stripe's customer portal login link, so subscribers can skip or cancel (shown in the footer and policies).
-- `freeGift`: the free 5 overgrips shown with every bag. Set `enabled` to `false` to hide it.
+- `freeGift`: an optional free gift shown under the price (currently off; the tote ships without overgrips).
 - `metaPixelId`: your Pixel ID from Meta Events Manager
 - `shippingTime`: for example `"14–21 days"`
 - `contactEmail`: where customers reach you
@@ -17,7 +17,7 @@ Everything you need to change is in `config.js`:
 
 ## 2. Create the Stripe Payment Links
 
-In the Stripe Dashboard, create a product called "Padel Day checkered padel tote (with 5 free overgrips)" priced at $78, with `images/tote-studio.jpg` as its photo, then a Payment Link for it.
+In the Stripe Dashboard, create a product called "Padel Day checkered padel tote" priced at $78, with `images/tote-studio.jpg` as its photo, then a Payment Link for it.
 
 On the Payment Link:
 
@@ -48,7 +48,7 @@ The live domain is `padelday.shop` (Project > Settings > Domains). Point ads and
 
 ## Fulfilling orders
 
-Each Stripe payment shows the customer's shipping address and which color they bought. Place the matching AliExpress order for the bag plus 5 overgrips in the same color to that address, then email the customer the tracking link.
+Each Stripe payment shows the customer's shipping address. Place the AliExpress order for the tote to that address, then email the customer the tracking link.
 
 ## Notes
 
