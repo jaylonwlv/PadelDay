@@ -1,0 +1,8 @@
+Order number,Date,Country,Product id,SKU,Product count,Order memo,Contact person,Mobile no,Email,Address,Address2,Province,City,Zip,RUT,Personal Clearance ID,Passport/ Alien registration Card Number,cpf,Turkish ID Number,Passport Number
+PD1001,2026-12-05,United States,PD-BAG,PD-BAG-WHITE,1,EXAMPLE white bag order - do not place,Jane Example,+17025550101,,123 Example St,Apt 4,Nevada,Las Vegas,89101,,,,,,
+PD1001,2026-12-05,United States,PD-GRIP,PD-GRIP-WHITE,1,EXAMPLE white bag order - do not place,Jane Example,+17025550101,,123 Example St,Apt 4,Nevada,Las Vegas,89101,,,,,,
+PD1002,2026-12-05,United States,PD-BAG,PD-BAG-WHITE,1,EXAMPLE both bags order - do not place,Sam Sample,+13055550102,,456 Sample Ave,Unit 2,Florida,Miami,33101,,,,,,
+PD1002,2026-12-05,United States,PD-BAG,PD-BAG-BLACK,1,EXAMPLE both bags order - do not place,Sam Sample,+13055550102,,456 Sample Ave,Unit 2,Florida,Miami,33101,,,,,,
+PD1002,2026-12-05,United States,PD-GRIP,PD-GRIP-WHITE,1,EXAMPLE both bags order - do not place,Sam Sample,+13055550102,,456 Sample Ave,Unit 2,Florida,Miami,33101,,,,,,
+PD1002,2026-12-05,United States,PD-GRIP,PD-GRIP-BLACK,1,EXAMPLE both bags order - do not place,Sam Sample,+13055550102,,456 Sample Ave,Unit 2,Florida,Miami,33101,,,,,,
+PD1003,2026-12-05,United States,PD-GRIP,PD-GRIP-BLACK,2,EXAMPLE Grip Club black box - do not place,Alex Demo,+15125550103,,789 Demo Rd,Suite 1,Texas,Austin,78701,,,,,,
