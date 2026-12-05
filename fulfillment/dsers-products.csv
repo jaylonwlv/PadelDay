@@ -1,4 +1,4 @@
-Product ID,SKU,Supplier URL,SKU (Supplier SKU)
+product_id,SKU（your product SKU）,Supplier_url（Optional）,SKU（Supplier SKU）（Optional）
 PD-BAG,PD-BAG-WHITE,,
 PD-BAG,PD-BAG-BLACK,,
 PD-GRIP,PD-GRIP-WHITE,,
