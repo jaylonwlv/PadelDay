@@ -30,7 +30,7 @@ function pip(expr='neutral',o={}){
    <path d="M-112 -60 C-118 -150 -60 -186 0 -186 C60 -186 118 -150 112 -60 C108 -10 70 4 0 4 C-70 4 -108 -10 -112 -60 Z" fill="${F}" stroke="${OL}" stroke-width="4.5"/>
    <ellipse cx="-40" cy="-6" rx="22" ry="12" fill="${F}" stroke="${OL}" stroke-width="4"/><ellipse cx="40" cy="-6" rx="22" ry="12" fill="${F}" stroke="${OL}" stroke-width="4"/>
    <circle cx="-30" cy="-60" r="7" fill="#fff" opacity=".7"/><circle cx="46" cy="-44" r="5" fill="#fff" opacity=".7"/>
-   ${face(0,-112,expr,36)}
+   ${face(o.lx||0,-112+(o.ly||0),expr,36)}
    ${o.arms!==false?`<path d="M-104 -62 q-26 6 -30 26" stroke="${OL}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M104 -62 q26 6 30 26" stroke="${OL}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`:''}
   </g>`;
 }
@@ -44,7 +44,7 @@ function ribbit(expr='neutral',o={}){
    <path d="M-112 -128 Q0 -150 112 -128 L110 -106 Q0 -128 -110 -106 Z" fill="#F59AC0" stroke="${OL}" stroke-width="4"/>
    <ellipse cx="0" cy="-36" rx="62" ry="30" fill="#E6F5A8"/>
    <circle cx="-56" cy="-64" r="6" fill="${D}"/><circle cx="62" cy="-48" r="5" fill="${D}"/>
-   ${face(0,-170,expr,50).replace(/cy="-152"/g,'cy="-150"')}
+   ${face(o.lx||0,-170+(o.ly||0),expr,50).replace(/cy="-152"/g,'cy="-150"')}
    <path d="M-46 -8 q-10 14 -30 10 M46 -8 q10 14 30 10" stroke="${OL}" stroke-width="4" fill="none" stroke-linecap="round"/>
    ${o.arms!==false?`<path d="M-104 -60 q-26 4 -30 26" stroke="${OL}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M104 -60 q26 4 30 26" stroke="${OL}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`:''}
   </g>`;
