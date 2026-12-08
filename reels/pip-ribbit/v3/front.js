@@ -6,11 +6,11 @@ const pts=a=>a.map(p=>{const q=P(...p);return q.x.toFixed(1)+','+q.y.toFixed(1)}
 function kf(t,k,e=eio){if(t<=k[0][0])return k[0][1];for(let i=0;i<k.length-1;i++){const[a,va]=k[i],[b,vb]=k[i+1];if(t<b){const s=e((t-a)/(b-a));return Array.isArray(va)?va.map((v,j)=>lerp(v,vb[j],s)):lerp(va,vb,s)}}return k[k.length-1][1]}
 function mesh(poly,clip){let s='';for(let i=-30;i<30;i++)s+=`<path d="M${i*40} 400 l700 1400 M${i*40+700} 400 l-700 1400" stroke="#2C3E50" stroke-width="1.6" opacity=".35"/>`;
  return `<clipPath id="${clip}"><polygon points="${poly}"/></clipPath><g clip-path="url(#${clip})">${s}</g><polygon points="${poly}" fill="none" stroke="#2C3E50" stroke-width="5"/>`}
-function frontCourt(){let s='';
- s+=`<defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD6FF"/><stop offset="1" stop-color="#E9F7FF"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#sky3)"/>`;
+function frontCourt(tod){let s='';const SK={day:['#9FD6FF','#E9F7FF'],sunrise:['#FFB59C','#FFF0CF']}[tod||'day'];
+ s+=`<defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SK[0]}"/><stop offset="1" stop-color="${SK[1]}"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#sky3)"/>`;
  // distance: a palm and the club roof line behind the court
  s+=`<path d="M0 905 h1080 v40 H0z" fill="#CFE6C8"/><g transform="translate(880,700)"><path d="M0 0 q-8 120 6 230" stroke="#9A7A55" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M0 0 q-70 -30 -120 20 M0 0 q60 -40 120 0 M0 0 q-30 -60 -90 -60 M0 0 q40 -60 90 -50 M0 0 q-10 40 -60 70" stroke="#4E9E5A" stroke-width="20" fill="none" stroke-linecap="round"/></g>`;
- s+=`<g transform="translate(250,780)"><circle r="44" fill="#FFF3B0"/><circle r="30" fill="#FFE45C"/></g>`;
+ s+=tod==='sunrise'?`<g transform="translate(250,890)"><circle r="80" fill="#FFD9A0" opacity=".6"/><circle r="52" fill="#FFB347"/></g>`:`<g transform="translate(250,780)"><circle r="44" fill="#FFF3B0"/><circle r="30" fill="#FFE45C"/></g>`;
  // floor
  s+=`<polygon points="${pts([[-5,0,10],[5,0,10],[5,0,0.2],[-5,0,0.2]])}" fill="#2F7BD8"/>`;
  s+=`<polygon points="${pts([[-5,0,10],[5,0,10],[5,0,9.2],[-5,0,9.2]])}" fill="rgba(0,0,0,.06)"/>`;
@@ -37,13 +37,15 @@ function frontNet(){const a=P(-5,0.92,0),b=P(5,0.92,0),c=P(0,0.88,0),f=P(0,0,0);
 // st: {who,X,Z,tilt,lift,sx,sy,expr,lx,ly,hand:[x,y],rk (racket rot),off:[x,y]|null,side}
 var CS=74; // character units per metre (cartoon scale)
 const RCOL={pip:'#7CC4FF',ribbit:'#FF9F43'};
-function frontChar(st){const p=P(st.X,0,st.Z),s=p.k/CS,fn=st.who==='pip'?pip:ribbit,side=st.side,shY=st.who==='pip'?-62:-60;
+function figAt(st,x,y,s){const fn=st.who==='pip'?pip:ribbit,side=st.side,shY=st.who==='pip'?-62:-60;
  const sh=[side*102,shY],os=[-side*102,shY],h=st.hand,o=st.off||[-side*132,-34];
  const arm=(a,b)=>`<path d="M${a[0]} ${a[1]} Q${(a[0]+b[0])/2+side*4} ${(a[1]+b[1])/2+12} ${b[0]} ${b[1]}" stroke="${OLc}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
  const body=fn(st.expr,{arms:false,lx:st.lx||0,ly:st.ly||0});
- const racket=`<g transform="translate(${h[0]},${h[1]}) rotate(${st.rk}) scale(.82)">${racketDoodle(RCOL[st.who])}</g><circle cx="${h[0]}" cy="${h[1]}" r="9" fill="${BODY[st.who]}" stroke="${OLc}" stroke-width="3.5"/>`;
+ const racket=st.noRacket?'':`<g transform="translate(${h[0]},${h[1]}) rotate(${st.rk}) scale(.82)">${racketDoodle(RCOL[st.who])}</g>`;
+ const hand=`<circle cx="${h[0]}" cy="${h[1]}" r="9" fill="${BODY[st.who]}" stroke="${OLc}" stroke-width="3.5"/>`;
  const offh=`<circle cx="${o[0]}" cy="${o[1]}" r="8" fill="${BODY[st.who]}" stroke="${OLc}" stroke-width="3.5"/>`;
- return `<g transform="translate(${p.x.toFixed(1)},${(p.y-(st.lift||0)*p.k).toFixed(1)}) rotate(${st.tilt||0}) scale(${(s*(st.sx||1)).toFixed(3)},${(s*(st.sy||1)).toFixed(3)})">${body}${arm(os,o)}${offh}${arm(sh,h)}${racket}</g>`}
+ return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${st.tilt||0}) scale(${(s*(st.sx||1)).toFixed(3)},${(s*(st.sy||1)).toFixed(3)})">${st.under||''}${body}${st.over||''}${arm(os,o)}${offh}${arm(sh,h)}${racket}${hand}</g>`}
+function frontChar(st){const p=P(st.X,0,st.Z);return figAt(st,p.x,p.y-(st.lift||0)*p.k,p.k/CS)}
 function charHead(st){const p=P(st.X,0,st.Z),s=p.k/CS,hy=st.who==='pip'?-190:-215,a=(st.tilt||0)*Math.PI/180;return{x:p.x+Math.sin(a)*-hy*s,y:p.y-(st.lift||0)*p.k+Math.cos(a)*hy*s,s}}
 // ---- ball in 3D: waypoints {t,X,Y,Z,h,k} with k = bounce|glass|sideglass|hit|plop ----
 function ball3(path,t){if(t<path[0].t||t>path[path.length-1].t)return null;for(let i=0;i<path.length-1;i++){const a=path[i],b=path[i+1];if(t<=b.t){const u=(t-a.t)/(b.t-a.t);return{X:lerp(a.X,b.X,u),Y:lerp(a.Y,b.Y,u)+(a.h||0)*4*u*(1-u),Z:lerp(a.Z,b.Z,u)}}}return null}

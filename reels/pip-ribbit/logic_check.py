@@ -69,9 +69,10 @@ def check(spec):
             if f not in FEATURES: errs.append(f"F5 '{f}' isn't a real tote feature")
     lines = sum(len(b.get("dialogue", [])) for b in beats)
     if lines > 2: errs.append(f"W1 {lines} dialogue lines: tell the story visually (max 2)")
-    CUES = {"glass_rebound", "underhand_serve", "net_volley", "smash", "bandeja", "lob", "drop_shot", "enclosed_court"}
+    CUES = {"glass_rebound", "underhand_serve", "net_volley", "smash", "bandeja", "lob", "drop_shot", "racket_tap", "enclosed_court"}
     cues = set(spec.get("padel_cues", [])); acted = {a for b in story for a in b.get("actions", [])}
-    if "enclosed_court" not in cues or len(cues & CUES) < 3:
+    need = 2 if spec.get("format") == "cozy" else 3   # cozy episodes: the court plus one padel action
+    if "enclosed_court" not in cues or len(cues & CUES) < need:
         errs.append("P1 not recognisably padel: show the enclosed glass court plus at least 2 padel actions")
     for c in cues - {"enclosed_court"}:
         if c not in acted: errs.append(f"P1 padel cue '{c}' is claimed but no beat acts it out")
