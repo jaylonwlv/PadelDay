@@ -23,9 +23,8 @@ const EP=(function(){
   racket:{svg:racket,layer:'pocket',k:[[0,470,1478,-90,0.8],[3.95,470,1478,-90,0.8],[4.25,rkPre[0]-40,rkPre[1]-60,100,1.05],[4.6,rkPre[0],rkPre[1],141,1.15],[5.0,rkF[0],rkF[1],141,1.15]]},
   b1:{svg:()=>bottle(),layer:'side',k:[[0,345,1492,0,0.8],[5.3,345,1492,0,0.8],[5.65,...bag(160,-330),0,1.0],[6.0,...bag(160,-230),0,1.0],[6.35,...bag(160,-150),0,1.0]]},
   laptop:{svg:laptop,layer:'in',k:[[0,170,1500,0,0.55],[7.95,170,1500,0,0.55],[8.3,...bag(0,-420),0,1.05],[8.55,...bag(0,-420),0,1.05],[8.95,...bag(0,-170),0,1.05]]},
-  towel:{svg:()=>towel,layer:'in',k:[[0,560,1495,0,0.8],[9.05,560,1495,0,0.8],[9.35,...bag(-40,-320),-10,1.1],[9.7,...bag(-40,-170),0,1.1]]},
-  b2:{svg:()=>bottle('#FFE08A'),layer:'in',k:[[0,410,1497,0,0.8],[9.75,410,1497,0,0.8],[10.0,...bag(-60,-360),-15,1.0],[10.4,...bag(-60,-360),15,1.0],[10.65,...bag(60,-330),0,1.0],[10.95,...bag(60,-150),0,1.0]]}};
- const CARRY=[[3.95,5.0,'racket'],[5.3,6.35,'b1'],[7.95,8.95,'laptop'],[9.05,9.7,'towel'],[9.75,10.95,'b2']];
+  towel:{svg:()=>towel,layer:'in',k:[[0,560,1495,0,0.8],[9.05,560,1495,0,0.8],[9.35,...bag(-40,-320),-10,1.1],[9.7,...bag(-40,-170),0,1.1]]}};
+ const CARRY=[[3.95,5.0,'racket'],[5.3,6.35,'b1'],[7.95,8.95,'laptop'],[9.05,9.7,'towel']];
  const at=(it,t)=>kf(t,IT[it].k.map(a=>[a[0],a.slice(1)]));
  // ---------- beat 1: bedroom ----------
  function bedroom(t){let s=`<rect x="0" y="470" width="1080" height="980" fill="#FBE3D2"/><rect x="0" y="1400" width="1080" height="520" fill="#E9C9A5"/>`;
@@ -61,8 +60,8 @@ const EP=(function(){
  function packing(t){let s=`<rect x="0" y="470" width="1080" height="980" fill="#FBE3D2"/><rect x="0" y="1400" width="1080" height="520" fill="#E9C9A5"/>`;
   for(let i=0;i<8;i++)s+=`<path d="M0 ${1440+i*60} H1080" stroke="#D9B48C" stroke-width="3"/>`;
   s+=`<polygon points="760,470 1080,470 1080,1400 900,1400" fill="#FFE8B0" opacity=".45"/><rect x="120" y="640" width="200" height="150" rx="8" fill="#fff" stroke="${OLc}" stroke-width="5"/><path d="M150 760 l40 -50 l30 30 l30 -45 l40 65z" fill="#9EC9F5"/>`;
-  const open=kf(t,[[7.5,0],[7.9,1],[10.95,1],[11.1,0]]),zx=kf(t,[[7.5,-120],[7.9,120],[10.95,120],[11.1,-120]]);
-  const pat=t>11.1&&t<11.4?1+0.04*Math.sin((t-11.1)*40):1;
+  const open=kf(t,[[7.5,0],[7.9,1],[9.8,1],[10.1,0]]),zx=kf(t,[[7.5,-120],[7.9,120],[9.8,120],[10.1,-120]]);
+  const pat=t>10.15&&t<10.5?1+0.04*Math.sin((t-10.15)*40):1;
   const layer={in:'',pocket:'',side:'',air:''};
   for(const id in IT){const [x,y,r,sc]=at(id,t),it=IT[id],start=it.k[1][0],end=it.k[it.k.length-1][0];
    const svg=put(it.svg(),x,y,r,sc*(id==='racket'||id.startsWith('b')?1:1));
@@ -78,16 +77,17 @@ const EP=(function(){
   const px=300,py=1400,ps=1.2,st={who:'pip',side:1,noRacket:true,expr:'happy'};
   let hand=[118,-40];const c=CARRY.find(([a,b])=>t>=a-0.25&&t<b);
   if(c){const [x,y]=at(c[2],cl(t,c[0],c[1]));hand=[(x-px)/ps,(y-py)/ps];if(t<c[0])hand=[lerp(118,hand[0],(t-c[0]+0.25)/0.25),lerp(-40,hand[1],(t-c[0]+0.25)/0.25)]}
-  if(t>7.45&&t<7.95||t>10.95&&t<11.15){const z=bag(zx,-190);hand=[(z[0]-px)/ps,(z[1]-py)/ps]}
-  if(t>11.1&&t<11.4){const z=bag(-60,-150+10*Math.sin((t-11.1)*40));hand=[(z[0]-px)/ps,(z[1]-py)/ps]}
+  if(t>7.45&&t<7.95||t>9.75&&t<10.15){const z=bag(zx,-190);hand=[(z[0]-px)/ps,(z[1]-py)/ps]}
+  if(t>10.15&&t<10.5){const z=bag(-60,-150+10*Math.sin((t-10.15)*40));hand=[(z[0]-px)/ps,(z[1]-py)/ps]}
   st.hand=hand;st.lx=8;st.ly=4;
-  if(t>10.0&&t<10.45){st.expr='happy';st.lx=-14;st.ly=-6}   // she looks at the spare bottle and smiles: it's for someone
   if(t<3.9)st.expr='neutral';
   s+=figAt(st,px,py,ps)+layer.air;
-  if(t>11.2&&t<11.4)s+=sparkle(BX+150,BY-300,t,1);
+  if(t>10.25&&t<10.6)s+=sparkle(BX+150,BY-300,t,1);
   return s}
+
+ const W0=10.8,END=15.0;
  // ---------- beat 4: the walk ----------
- function walk(t){const u=(t-11.4)/3.2;let s=`<defs><linearGradient id="sk5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB59C"/><stop offset="1" stop-color="#FFF0CF"/></linearGradient></defs><rect x="0" y="470" width="1080" height="1450" fill="url(#sk5)"/>`;
+ function walk(t){const u=(t-W0)/(END-W0);let s=`<defs><linearGradient id="sk5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB59C"/><stop offset="1" stop-color="#FFF0CF"/></linearGradient></defs><rect x="0" y="470" width="1080" height="1450" fill="url(#sk5)"/>`;
   s+=`<circle cx="760" cy="${1130-40*u}" r="120" fill="#FFD9A0" opacity=".6"/><circle cx="760" cy="${1130-40*u}" r="80" fill="#FFB347"/>`;
   s+=`<path d="M0 1180 q140 -90 300 -30 q160 -100 330 -10 q170 -80 450 -20 V1300 H0z" fill="#F4C7A6"/><rect x="0" y="1290" width="1080" height="70" fill="#B8D99A"/><rect x="0" y="1360" width="1080" height="560" fill="#E2D6C8"/><path d="M0 1365 H1080" stroke="${OLc}" stroke-width="5"/>`;
   for(let i=0;i<6;i++){const x=((i*230-u*260)%1380+1380)%1380-150;s+=`<path d="M${x} 1500 h120" stroke="#CDBFAF" stroke-width="8" stroke-linecap="round"/>`}
@@ -144,6 +144,6 @@ const EP=(function(){
   if(t>=18.0&&t<18.6){const h1=racketHead(ps),h2=racketHead(rs),p={x:(h1.x+h2.x)/2,y:(h1.y+h2.y)/2},u=(t-18.0)/0.6;s+=burst(p.x,p.y,u,'#F5B800')+sparkle(p.x,p.y,t,1.4*(1-u)+0.4)}
   if(t>17.0&&t<17.6){const p=P(2.3,0,7.2);s+=sparkle(p.x-60,p.y-330,t,0.9)}
   return `<g transform="translate(540,1250) scale(1.22) translate(-540,-1250)">${s+frontNet()}</g>`}
- function scene(t){if(t<3.4)return bedroom(t);if(t<11.4)return packing(t);if(t<14.6)return walk(t);return court(t)}
- function dip(t){for(const c of[3.4,11.4,14.6]){const d=Math.abs(t-c);if(d<0.12)return 1-d/0.12}return 0}
+ function scene(t){if(t<3.4)return bedroom(t);if(t<W0)return packing(t);return walk(t)}
+ function dip(t){for(const c of[3.4,W0]){const d=Math.abs(t-c);if(d<0.12)return 1-d/0.12}return 0}
  return{scene,dip}})();

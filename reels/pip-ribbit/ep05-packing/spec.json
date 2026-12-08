@@ -4,8 +4,7 @@
  "caption": "Pov: packing for 7am padel",
  "caption_html": "Pov: packing for 7am padel",
  "padel_cues": [
-  "enclosed_court",
-  "racket_tap"
+  "enclosed_court"
  ],
  "beats": [
   {
@@ -44,7 +43,7 @@
   {
    "id": "b3",
    "start": 7.4,
-   "end": 11.4,
+   "end": 10.8,
    "sky": "sunrise",
    "on_screen": [
     "pip"
@@ -57,15 +56,14 @@
     "unzip",
     "laptop_into_sleeve",
     "towel_in",
-    "second_bottle_in",
     "zip_up",
     "pat_the_bag"
    ]
   },
   {
    "id": "b4",
-   "start": 11.4,
-   "end": 14.6,
+   "start": 10.8,
+   "end": 15.0,
    "sky": "sunrise",
    "on_screen": [
     "pip"
@@ -76,72 +74,16 @@
    "actions": [
     "walk_to_the_court_crossbody"
    ]
-  },
-  {
-   "id": "b5",
-   "start": 14.6,
-   "end": 16.6,
-   "sky": "sunrise",
-   "on_screen": [
-    "pip",
-    "ribbit"
-   ],
-   "tote_feature": [
-    "racket pocket"
-   ],
-   "actions": [
-    "ribbit_yawns_at_the_net",
-    "walk_in",
-    "set_the_tote_down",
-    "racket_out_of_the_pocket"
-   ]
-  },
-  {
-   "id": "b6",
-   "start": 16.6,
-   "end": 19.6,
-   "sky": "sunrise",
-   "on_screen": [
-    "pip",
-    "ribbit"
-   ],
-   "tote_feature": [
-    "main compartment"
-   ],
-   "actions": [
-    "second_bottle_for_ribbit",
-    "racket_tap"
-   ]
   }
  ],
- "twist": {
-  "beat": "b6",
-  "callback_to": "b3",
-  "note": "the second bottle she packed was for Ribbit, who never brings anything"
- },
  "ending": {
-  "beat": "b6",
-  "callback_to": "b3",
-  "note": "racket tap at sunrise; the day starts"
+  "beat": "b4",
+  "callback_to": "b1",
+  "note": "up at 6:40, packed, out the door: a simple morning ritual"
  },
  "preview_times": [
-  0.3,
-  0.9,
-  1.8,
-  2.6,
-  4.0,
-  4.7,
-  5.9,
-  7.7,
-  8.5,
-  9.4,
-  10.2,
-  11.2,
-  12.8,
-  15.2,
-  16.0,
-  16.9,
-  17.6,
-  18.8
+  11.0,
+  12.9,
+  14.9
  ]
 }

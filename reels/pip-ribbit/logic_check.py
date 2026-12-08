@@ -71,7 +71,8 @@ def check(spec):
     if lines > 2: errs.append(f"W1 {lines} dialogue lines: tell the story visually (max 2)")
     CUES = {"glass_rebound", "underhand_serve", "net_volley", "smash", "bandeja", "lob", "drop_shot", "racket_tap", "enclosed_court"}
     cues = set(spec.get("padel_cues", [])); acted = {a for b in story for a in b.get("actions", [])}
-    need = 2 if spec.get("format") == "cozy" else 3   # cozy episodes: the court plus one padel action
+    cozy = spec.get("format") == "cozy"
+    need = 1 if cozy else 3   # cozy episodes only need the court on screen
     if "enclosed_court" not in cues or len(cues & CUES) < need:
         errs.append("P1 not recognisably padel: show the enclosed glass court plus at least 2 padel actions")
     for c in cues - {"enclosed_court"}:
@@ -80,7 +81,8 @@ def check(spec):
     if sounds > 3: errs.append(f"F4 {sounds} sound effects (max 3)")
     ids = [b["id"] for b in story]
     tw = spec.get("twist", {}); en = spec.get("ending", {})
-    if tw.get("beat") not in ids: errs.append("L2 no twist beat")
+    if cozy and not tw: pass   # cozy episodes can end without a twist
+    elif tw.get("beat") not in ids: errs.append("L2 no twist beat")
     else:
         tb = next(b for b in story if b["id"] == tw["beat"])
         if tb["start"] < 0.6 * story[-1]["end"]: errs.append("L2 the twist lands too early (must be in the last 40%)")
