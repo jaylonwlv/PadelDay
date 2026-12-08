@@ -1,0 +1,91 @@
+{
+ "title": "ep08 'packing for 7am pickleball' (cozy)",
+ "format": "cozy",
+ "caption": "Pov: packing for 7am pickleball",
+ "caption_html": "Pov: packing for 7am pickleball",
+ "beats": [
+  {
+   "id": "b1",
+   "start": 0,
+   "end": 3.4,
+   "sky": "sunrise",
+   "clock": "6:40 am",
+   "on_screen": [
+    "pip"
+   ],
+   "actions": [
+    "alarm_rings",
+    "pip_taps_it_off",
+    "sits_up",
+    "stretch"
+   ]
+  },
+  {
+   "id": "b2",
+   "start": 3.4,
+   "end": 7.4,
+   "sky": "sunrise",
+   "on_screen": [
+    "pip"
+   ],
+   "tote_feature": [
+    "racket pocket",
+    "side bottle pocket"
+   ],
+   "actions": [
+    "paddle_into_racket_pocket",
+    "bottle_into_side_pocket"
+   ]
+  },
+  {
+   "id": "b3",
+   "start": 7.4,
+   "end": 10.8,
+   "sky": "sunrise",
+   "on_screen": [
+    "pip"
+   ],
+   "tote_feature": [
+    "laptop sleeve",
+    "main compartment"
+   ],
+   "actions": [
+    "unzip",
+    "laptop_into_sleeve",
+    "pickleballs_in",
+    "zip_up",
+    "pat_the_bag"
+   ]
+  },
+  {
+   "id": "b4",
+   "start": 10.8,
+   "end": 15.0,
+   "sky": "sunrise",
+   "on_screen": [
+    "pip"
+   ],
+   "tote_feature": [
+    "crossbody strap"
+   ],
+   "actions": [
+    "walk_to_the_pickleball_courts_crossbody"
+   ]
+  }
+ ],
+ "ending": {
+  "beat": "b4",
+  "callback_to": "b1",
+  "note": "up at 6:40, packed, out the door: a simple morning ritual"
+ },
+ "preview_times": [
+  1.0,
+  4.8,
+  6.2,
+  9.5,
+  10.4,
+  14.6
+ ],
+ "niche": "pickleball",
+ "setting": "cozy bedroom at sunrise, packing the tote, walk to the pickleball courts"
+}
