@@ -1,0 +1,99 @@
+{
+ "title": "ep07 Pilates test 'just 10 more'",
+ "niche": "pilates",
+ "setting": "bright Pilates studio: mat, arched window, rolled mats, plant",
+ "caption": "Pov: your Pilates instructor says \"just 10 more\"",
+ "caption_html": "Pov: your Pilates instructor<br>says \u201cjust 10 more\u201d",
+ "beats": [
+  {
+   "id": "b1",
+   "start": 0,
+   "end": 3.4,
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "actions": [
+    "instructor_claps",
+    "ten_fingers_up",
+    "pip_starts_pulses_smiling"
+   ]
+  },
+  {
+   "id": "b2",
+   "start": 3.4,
+   "end": 6.6,
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "actions": [
+    "countdown_5_4_3_2",
+    "shaking_grows",
+    "sweat"
+   ]
+  },
+  {
+   "id": "b3",
+   "start": 6.6,
+   "end": 8.4,
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "actions": [
+    "one_finger",
+    "pip_relieved_starts_to_stand"
+   ]
+  },
+  {
+   "id": "b4",
+   "start": 8.4,
+   "end": 10.2,
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "actions": [
+    "ten_again",
+    "pip_freezes",
+    "pip_sinks_back_down"
+   ]
+  },
+  {
+   "id": "b5",
+   "start": 10.2,
+   "end": 14.0,
+   "on_screen": [
+    "pip",
+    "ribbit"
+   ],
+   "actions": [
+    "pip_melts_into_the_mat",
+    "instructor_keeps_counting",
+    "stare_at_camera"
+   ]
+  }
+ ],
+ "twist": {
+  "beat": "b4",
+  "callback_to": "b1",
+  "note": "at one, he holds up ten again"
+ },
+ "ending": {
+  "beat": "b5",
+  "callback_to": "b2",
+  "note": "the countdown shaking ends with Pip melted flat while he cheerfully counts on"
+ },
+ "preview_times": [
+  0.5,
+  1.5,
+  4.4,
+  6.2,
+  7.6,
+  8.6,
+  9.6,
+  11.0,
+  13.5
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "title": "ep06 pickleball test 'the guy who only lobs'",
+ "niche": "pickleball",
+ "setting": "outdoor pickleball court: kitchen line, chain-link fence, windscreen",
+ "caption": "Pov: you're playing the guy who only lobs",
+ "caption_html": "Pov: you’re playing<br>the guy who only lobs",
+ "beats": [
+  {"id": "b1", "start": 0, "end": 3.6, "on_screen": ["pip", "ribbit"], "actions": ["ready_at_the_kitchen_line", "lob", "backpedal", "pip_returns_after_the_bounce", "run_back_to_the_kitchen"]},
+  {"id": "b2", "start": 3.6, "end": 7.4, "on_screen": ["pip", "ribbit"], "actions": ["lob", "backpedal", "ribbit_returns", "run_back", "sweat"]},
+  {"id": "b3", "start": 7.4, "end": 10.6, "on_screen": ["pip", "ribbit"], "actions": ["lob", "slow_backpedal", "pip_returns", "only_make_it_to_midcourt", "pant"]},
+  {"id": "b4", "start": 10.6, "end": 13.8, "on_screen": ["pip", "ribbit"], "actions": ["look_at_each_other", "nod", "camp_behind_the_baseline", "smug_ready"]},
+  {"id": "b5", "start": 13.8, "end": 18.0, "on_screen": ["pip", "ribbit"], "actions": ["dink_into_the_kitchen", "ball_dies", "ribbit_two_useless_steps", "sit_down_defeated", "stare_at_camera"]}
+ ],
+ "twist": {"beat": "b5", "callback_to": "b4", "note": "they finally camp at the baseline, so he dinks it into the kitchen"},
+ "ending": {"beat": "b5", "callback_to": "b1", "note": "eager at the kitchen line at the start, defeated at the baseline at the end"},
+ "preview_times": [0.3, 0.9, 1.6, 2.0, 3.3, 10.9, 13.0, 14.7, 17.5]
+}

@@ -41,7 +41,7 @@ function figAt(st,x,y,s){const fn=st.who==='pip'?pip:ribbit,side=st.side,shY=st.
  const sh=[side*102,shY],os=[-side*102,shY],h=st.hand,o=st.off||[-side*132,-34];
  const arm=(a,b)=>`<path d="M${a[0]} ${a[1]} Q${(a[0]+b[0])/2+side*4} ${(a[1]+b[1])/2+12} ${b[0]} ${b[1]}" stroke="${OLc}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
  const body=fn(st.expr,{arms:false,lx:st.lx||0,ly:st.ly||0});
- const racket=st.noRacket?'':`<g transform="translate(${h[0]},${h[1]}) rotate(${st.rk}) scale(.82)">${racketDoodle(RCOL[st.who])}</g>`;
+ const racket=st.noRacket?'':`<g transform="translate(${h[0]},${h[1]}) rotate(${st.rk}) scale(.82)">${(window.RACKET_FN||racketDoodle)(RCOL[st.who])}</g>`;
  const hand=`<circle cx="${h[0]}" cy="${h[1]}" r="9" fill="${BODY[st.who]}" stroke="${OLc}" stroke-width="3.5"/>`;
  const offh=`<circle cx="${o[0]}" cy="${o[1]}" r="8" fill="${BODY[st.who]}" stroke="${OLc}" stroke-width="3.5"/>`;
  return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${st.tilt||0}) scale(${(s*(st.sx||1)).toFixed(3)},${(s*(st.sy||1)).toFixed(3)})">${st.under||''}${body}${st.over||''}${arm(os,o)}${offh}${arm(sh,h)}${racket}${hand}</g>`}
@@ -58,7 +58,7 @@ function ballFx(path,t){let s='';for(const w of path){const d=t-w.t;if(d<0)conti
 function ballAt(path,t){const q=ball3(path,t);if(!q)return null;const p=P(q.X,q.Y,q.Z),sh=P(q.X,0,q.Z);let sq=1;for(const w of path)if(w.k==='bounce'&&Math.abs(t-w.t)<0.04)sq=1.3;
  const r=BR*p.k;let s=`<ellipse cx="${sh.x}" cy="${sh.y}" rx="${r*1.1*(1-Math.min(q.Y,2)/4)}" ry="${r*0.3}" fill="rgba(0,0,0,.18)"/>`;
  for(let k=4;k>=1;k--){const o=ball3(path,t-k*0.022);if(o){const pp=P(o.X,o.Y,o.Z);s+=`<circle cx="${pp.x}" cy="${pp.y}" r="${BR*pp.k*(1-k*0.15)}" fill="#E8F65C" opacity="${(0.22*(5-k)/4).toFixed(2)}"/>`}}
- s+=ballSvg(p.x,p.y,r/18,sq);return{Z:q.Z,svg:s,x:p.x,y:p.y}}
+ s+=(window.BALL_FN||ballSvg)(p.x,p.y,r/18,sq);return{Z:q.Z,svg:s,x:p.x,y:p.y}}
 function speedLines(x,y,dir,s,op){let o='';for(let i=0;i<3;i++)o+=`<path d="M${x-dir*(40+i*8)*s} ${y+(i-1)*30*s} h${-dir*60*s}" stroke="${OLc}" stroke-width="4" stroke-linecap="round" opacity="${op}"/>`;return o}
 function racketHead(st){const p=P(st.X,0,st.Z),s=p.k/CS,a=(st.rk)*Math.PI/180,h=st.hand,lx=h[0]+Math.sin(a)*92,ly=h[1]-Math.cos(a)*92,t=(st.tilt||0)*Math.PI/180,X=lx*s*(st.sx||1),Y=ly*s*(st.sy||1);
  return{x:p.x+X*Math.cos(t)-Y*Math.sin(t),y:p.y-(st.lift||0)*p.k+X*Math.sin(t)+Y*Math.cos(t)}}

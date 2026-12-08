@@ -73,7 +73,10 @@ def check(spec):
     cues = set(spec.get("padel_cues", [])); acted = {a for b in story for a in b.get("actions", [])}
     cozy = spec.get("format") == "cozy"
     need = 1 if cozy else 3   # cozy episodes only need the court on screen
-    if "enclosed_court" not in cues or len(cues & CUES) < need:
+    niche = spec.get("niche", "padel")
+    if niche != "padel":
+        if not spec.get("setting"): errs.append(f"P1 {niche} episode must name its setting (court, studio, ...)")
+    elif "enclosed_court" not in cues or len(cues & CUES) < need:
         errs.append("P1 not recognisably padel: show the enclosed glass court plus at least 2 padel actions")
     for c in cues - {"enclosed_court"}:
         if c not in acted: errs.append(f"P1 padel cue '{c}' is claimed but no beat acts it out")
