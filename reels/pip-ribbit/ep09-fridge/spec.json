@@ -1,0 +1,18 @@
+{
+ "title": "ep09 meme remake 'me after 5 hours of open play'",
+ "format": "cozy",
+ "niche": "pickleball",
+ "setting": "dark kitchen at night with a glowing fridge, then a blank lavender void",
+ "caption": "Pov: hour 5 of open play",
+ "caption_html": "Pov: hour 5 of open play",
+ "beats": [
+  {"id": "b1", "start": 0, "end": 3.0, "on_screen": ["pip"], "actions": ["opens_fridge", "it_is_full_of_pickleballs", "turns_to_camera"]},
+  {"id": "b2", "start": 3.0, "end": 5.1, "on_screen": ["pip"], "actions": ["blank_stare", "mouths_the_audio"]},
+  {"id": "b3", "start": 5.1, "end": 8.0, "on_screen": ["pip"], "actions": ["blank_stare", "slow_push_in"]},
+  {"id": "b4", "start": 8.0, "end": 10.9, "on_screen": ["pip"], "actions": ["paddle_slips_out_of_hand", "no_reaction"]},
+  {"id": "b5", "start": 10.9, "end": 12.7, "on_screen": ["pip"], "actions": ["pickleball_rolls_in_and_bumps_her", "no_reaction"]}
+ ],
+ "twist": {"beat": "b5", "callback_to": "b1", "note": "a pickleball from the fridge rolls in; she's too far gone to notice"},
+ "ending": {"beat": "b5", "callback_to": "b1", "note": "pickleballs everywhere, sanity nowhere"},
+ "preview_times": [0.3, 1.2, 2.6, 4.0, 6.5, 8.5, 12.3]
+}
