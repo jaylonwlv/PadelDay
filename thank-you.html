@@ -34,7 +34,7 @@
 </header>
 <main class="done">
   <h1 id="done-title">You're all set for match day.</h1>
-  <p id="done-text">Your order is confirmed and a receipt is on its way to your email. Your bag ships in <span data-shipping></span>, and we'll send a tracking link as soon as it's on the way.</p>
+  <p id="done-text">Your order is confirmed and a receipt is on its way to your email. Your order ships in <span data-shipping></span>, and we'll send a tracking link as soon as it's on the way.</p>
   <p>Questions about your order? <a data-email href="mailto:jaylonw.lv@gmail.com">Email us</a>.</p>
   <a class="buy-button" href="/">Back to Good Finds Daily</a>
 
@@ -68,7 +68,7 @@
   if (isDrop) {
     document.getElementById("done-title").textContent = "You're in " + drop.name + ".";
     document.getElementById("done-text").textContent = "Your subscription is confirmed and a receipt is on its way to your email. Your first " + drop.grips + " overgrips ship in " + cfg.shippingTime + ", then a fresh box every " + drop.every + ". You can skip or cancel anytime.";
-  } else if (drop.link) {
+  } else if (drop.link && stored && (stored.ids || []).indexOf("padel-tote") >= 0) {
     // After a bag order, offer Grip Club: something they'll need later, not something they missed.
     document.getElementById("drop-offer").hidden = false;
     var offer = document.getElementById("drop-offer-button");

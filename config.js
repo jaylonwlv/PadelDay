@@ -12,6 +12,15 @@ window.PADEL_DAY = {
     bag: "https://buy.stripe.com/7sYaEX8020Pp2rH3eO8k800",
   },
 
+  // Ocarina page (/ocarina). Price shown on the page; it must match Stripe.
+  // link: one Stripe Payment Link for every color (add a "Color" dropdown custom field to it in Stripe).
+  // colorLinks: optional, one Payment Link per color, e.g. { pine: "https://buy.stripe.com/..." }. Used before link when set.
+  ocarina: {
+    price: 34,
+    link: "",
+    colorLinks: {},
+  },
+
   // Grip Club subscription: fresh overgrips on a schedule. The section stays hidden until link is set.
   // name is what the site calls it everywhere; keep it the same as the Stripe product name.
   gripClub: {

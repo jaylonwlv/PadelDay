@@ -54,3 +54,11 @@ Each Stripe payment shows the customer's shipping address. Place the AliExpress 
 
 - The `Purchase` event fires from the browser on the thank-you page. That's fine for a test; if you scale, add Meta's Conversions API so purchases are tracked even when browsers block the Pixel.
 - To swap photos, replace the files in `/images` and keep the same names.
+
+## Pages
+
+- `/` is the shop front: one card per product. Add a card to `index.html` for each new find.
+- `/ocarina` is the ocarina page (`ocarina.html`, `ocarina.js`). Its price and Stripe link live under `ocarina` in `config.js`.
+- `/tote` is the checkered tote page (`tote.html`, `tote.js`).
+
+**Ocarina checkout:** in Stripe, create a product "12-hole ocarina" at the price in `config.js` and a Payment Link for it. Under the link's options add a custom field "Finish" as a dropdown (Pine, Walnut, Black & gold, Pearl white, Blue floral) so you know which one to order, set the after-payment redirect to `https://goodfindsdaily.shop/thank-you?session_id={CHECKOUT_SESSION_ID}`, and paste the link into `ocarina.link`.
