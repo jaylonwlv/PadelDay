@@ -1,4 +1,16 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/ocarina",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tote",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
 }

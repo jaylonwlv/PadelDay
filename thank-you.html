@@ -97,7 +97,7 @@
       window.pdTrack("Subscribe", { value: Number(drop.price), currency: cfg.currency, predicted_ltv: Number(drop.price) * Number(drop.perYear || 6), content_ids: ["grip-club"] }, { eventID: "subscribe_" + id });
     } else {
       // Fallback when the browser lost the order (e.g. checkout finished on another device).
-      var order = { value: Number(cfg.price), ids: ["padel-tote"], n: 1 };
+      var order = { value: Number((cfg.ocarina || {}).price), ids: ["ocarina-12"], n: 1 };
       if (stored && stored.type !== "subscription") order = stored;
       window.pdTrack("Purchase", { value: order.value, currency: cfg.currency, content_ids: order.ids, content_type: "product", num_items: order.n || 1 }, { eventID: "purchase_" + id });
     }

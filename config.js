@@ -2,17 +2,7 @@
 // Good Finds Daily store settings. This is the only file you need to edit.
 // ─────────────────────────────────────────────────────────────
 window.PADEL_DAY = {
-  // Price shown on the page. Must match the price in your Stripe Payment Links.
-  price: 78,
-  currency: "USD",
-
-  // Stripe Payment Link for the tote (Stripe Dashboard > Payment Links).
-  // Leave empty until you have it; the buy button will say checkout isn't connected yet.
-  stripeLinks: {
-    bag: "https://buy.stripe.com/7sYaEX8020Pp2rH3eO8k800",
-  },
-
-  // Ocarina page (/ocarina). Price shown on the page; it must match Stripe.
+  // The ocarina (the homepage). Price shown on the page; it must match Stripe.
   // link: one Stripe Payment Link for every color (add a "Color" dropdown custom field to it in Stripe).
   // colorLinks: optional, one Payment Link per color, e.g. { pine: "https://buy.stripe.com/..." }. Used before link when set.
   ocarina: {
@@ -34,14 +24,6 @@ window.PADEL_DAY = {
 
   // Stripe customer portal login link (Settings > Billing > Customer portal), so subscribers can skip or cancel.
   manageSubscriptionLink: "https://billing.stripe.com/p/login/7sYaEX8020Pp2rH3eO8k800",
-
-  // Optional free gift shown under the price. Off: the tote ships without overgrips.
-  // Set enabled to false to hide it. value is what it's worth on its own.
-  freeGift: {
-    enabled: false,
-    name: "5 overgrips",
-    value: 10,
-  },
 
   // Your Meta Pixel ID (Events Manager > Data sources). Leave empty to disable tracking.
   metaPixelId: "1815248366151803",

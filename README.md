@@ -57,8 +57,6 @@ Each Stripe payment shows the customer's shipping address. Place the AliExpress 
 
 ## Pages
 
-- `/` is the shop front: one card per product. Add a card to `index.html` for each new find.
-- `/ocarina` is the ocarina page (`ocarina.html`, `ocarina.js`). Its price and Stripe link live under `ocarina` in `config.js`.
-- `/tote` is the checkered tote page (`tote.html`, `tote.js`).
+- `/` is the ocarina page (`index.html`, `ocarina.js`). Its price and Stripe link live under `ocarina` in `config.js`. `/ocarina` and the old `/tote` redirect to it.
 
-**Ocarina checkout:** in Stripe, create a product "12-hole ocarina" at the price in `config.js` and a Payment Link for it. Under the link's options add a custom field "Finish" as a dropdown (Pine, Walnut, Black & gold, Pearl white, Blue floral) so you know which one to order, set the after-payment redirect to `https://goodfindsdaily.shop/thank-you?session_id={CHECKOUT_SESSION_ID}`, and paste the link into `ocarina.link`.
+**Ocarina checkout:** in Stripe, create a product "12-hole ocarina" at the price in `config.js` and a Payment Link for it. Under the link's options add a custom field "Finish" as a dropdown (Pine, Walnut, Black & gold, Pearl white, Blue floral) so you know which one to order, set the after-payment redirect to `https://www.goodfindsdaily.shop/thank-you?session_id={CHECKOUT_SESSION_ID}`, and paste the link into `ocarina.link`.
