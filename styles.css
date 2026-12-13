@@ -295,3 +295,6 @@ a { color: inherit; }
 .pack-all .pack-note { color: #C9CAC4; }
 .pack-all .pack-save { color: var(--ink); }
 .pack-all:has(input:checked) { background: var(--ink); box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--lime); }
+
+.holiday-note { margin: 12px 0 0; padding: 10px 14px; background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; font-size: 15px; }
+.holiday-note[hidden] { display: none; }

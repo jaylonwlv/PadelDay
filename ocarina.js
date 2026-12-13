@@ -96,7 +96,7 @@
     packs.querySelectorAll("input").forEach(function (r) {
       r.addEventListener("change", function () {
         qty = Number(r.value); refresh();
-        if (qty === 5) showPhoto("/images/ocarina-group.jpg", "All five ocarina finishes together");
+        if (qty === 5) showPhoto("/images/ocarina-all-five.jpg", "All five ocarina finishes together");
         window.pdEvent && window.pdEvent("pack_chosen", { pack: qty });
       });
     });
@@ -128,6 +128,10 @@
     var d = function (n) { var x = new Date(); x.setDate(x.getDate() + Number(n)); return x.toLocaleDateString("en-US", { month: "short", day: "numeric" }); };
     var range = d(days[1]) + " – " + d(days[2]);
     document.getElementById("eta-dates").textContent = range;
+    // Only while the latest delivery date could land after Christmas.
+    var now = new Date(), xmas = new Date(now.getFullYear(), 11, 25);
+    var latest = new Date(); latest.setDate(latest.getDate() + Number(days[2]));
+    if (now < xmas && latest > xmas) document.getElementById("holiday-note").hidden = false;
     document.querySelectorAll("[data-eta-faq]").forEach(function (el) { el.textContent = "Order today and it should arrive between " + range + "."; });
   }
 
