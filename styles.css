@@ -185,7 +185,7 @@ a { color: inherit; }
   background: var(--ink); color: var(--paper);
   padding: 40px 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between;
 }
-.brand-footer img { filter: invert(1); }
+.brand-footer img { filter: none; }
 .brand-footer span { font-size: 24px; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
 
