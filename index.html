@@ -68,10 +68,13 @@
       <a class="buy-button" id="buy-button" href="#">Get the ocarina – $29</a>
       <p class="checkout-msg" id="checkout-msg" role="status" hidden></p>
 
-      <ul class="assurances">
-        <li>Secure checkout with Stripe</li>
-        <li>Free shipping, arrives in <span data-shipping>7–14 days</span></li>
-        <li>Questions? <a data-email href="mailto:">Email us</a></li>
+      <p class="eta" id="eta">Order today, arrives <strong id="eta-dates">in <span data-shipping>7–14 days</span></strong>. Free tracked shipping.</p>
+
+      <ul class="promises">
+        <li><strong>Never arrives?</strong> Full refund.</li>
+        <li><strong>Arrives damaged?</strong> Send a photo, we send a new one free.</li>
+        <li><strong>Not for you?</strong> 30-day returns.</li>
+        <li><strong>Secure checkout</strong> by Stripe. Your card never touches our site.</li>
       </ul>
     </div>
   </section>
@@ -86,12 +89,47 @@
     </dl>
   </section>
 
+  <section class="first-song">
+    <div class="first-song-text">
+      <p class="kicker">Never played anything?</p>
+      <h2>Play your first song tonight.</h2>
+      <ol class="steps">
+        <li><strong>Cover all the holes</strong> and blow gently, like fogging a window. That's your lowest note.</li>
+        <li><strong>Lift one finger at a time</strong> and each note goes up. The finger chart shows which finger goes where.</li>
+        <li><strong>Follow a song tab.</strong> Free beginner tabs for 12-hole Alto C ocarinas are everywhere online.</li>
+      </ol>
+      <p class="tab-try">Try this one first, <em>Ode to Joy</em>:<br><span class="tab-notes"><span>E E F G</span> · <span>G F E D</span> · <span>C C D E</span> · <span>E D D</span></span></p>
+    </div>
+    <img src="/images/ocarina-holes.jpg" alt="Finger chart showing which finger covers each of the 12 holes" width="900" height="900" loading="lazy">
+  </section>
+
+  <section class="compare">
+    <h2>Why 12 holes?</h2>
+    <div class="compare-grid">
+      <div class="compare-col"><h3>6-hole ocarinas</h3><p>About one octave. Many songs run out of notes halfway through.</p></div>
+      <div class="compare-col is-ours"><h3>This 12-hole Alto C</h3><p>About an octave and a half, A to F. Enough range for most melodies, and the tuning most tutorials use.</p></div>
+    </div>
+  </section>
+
+  <section class="promise-band">
+    <h2>New shop, no-risk promise.</h2>
+    <p>We're a small, new shop, so here's exactly what you're covered for:</p>
+    <ul>
+      <li><strong>Tracked delivery</strong> in <span data-shipping>7–14 days</span>, or a full refund if it never shows up.</li>
+      <li><strong>Free replacement</strong> if it arrives damaged or defective. No need to send it back.</li>
+      <li><strong>30-day returns</strong> on unused orders.</li>
+      <li><strong>A real person</strong> answers every email, usually within 1–2 business days.</li>
+    </ul>
+  </section>
+
   <section class="faq">
     <h2>Questions</h2>
     <details><summary>I've never played an instrument. Can I learn this?</summary><p>Yes. You blow gently and cover holes with your fingers, with no reed to learn and no strings to tune. There are free beginner tutorials and song tabs for 12-hole Alto C ocarinas all over YouTube.</p></details>
+    <details><summary>Is this a real instrument or a toy?</summary><p>A real instrument. It's a 12-hole ocarina tuned in Alto C, the same layout and key most teachers and tutorials use. You can play full melodies on it, not just a few notes.</p></details>
+    <details><summary>You're a new shop. Is this legit?</summary><p>Fair question. Checkout runs on Stripe, the same payment system big brands use, so your card details never touch our site. Every order ships with tracking, and if it never arrives you get a full refund. If anything goes wrong, <a data-email href="mailto:">email us</a> and a real person will sort it out.</p></details>
+    <details><summary>When will it arrive?</summary><p>Most orders arrive in <span data-shipping>7–14 days</span>, and you'll get a tracking link by email once it ships. <span data-eta-faq></span></p></details>
     <details><summary>Which finish should I pick?</summary><p>They all play the same. Pine and walnut look like wood, black and gold is the statement one, and white and blue floral are the gift-shelf favorites.</p></details>
-    <details><summary>How long does shipping take?</summary><p>Shipping is free and orders arrive in <span data-shipping>7–14 days</span>. You'll get a tracking link by email once it's on the way.</p></details>
-    <details><summary>Can I return it?</summary><p>Yes. You have 30 days from delivery to return it unused for a full refund. If it arrives damaged, we'll replace or refund it at no cost. See the full <a href="/policies">shipping and returns policy</a>.</p></details>
+    <details><summary>What if I don't like it?</summary><p>You have 30 days from delivery to return it unused for a full refund. If it arrives damaged or defective, we'll send a new one or refund you at no cost, and you won't need to send it back. See the full <a href="/policies">shipping and returns policy</a>.</p></details>
   </section>
 </main>
 

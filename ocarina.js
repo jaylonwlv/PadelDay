@@ -113,6 +113,22 @@
     }
   });
 
+  // Real delivery window from today, e.g. "Dec 20 – Dec 27", based on the shipping estimate in config.js.
+  var days = String(cfg.shippingTime || "").match(/(\d+)\D+(\d+)/);
+  if (days) {
+    var d = function (n) { var x = new Date(); x.setDate(x.getDate() + Number(n)); return x.toLocaleDateString("en-US", { month: "short", day: "numeric" }); };
+    var range = d(days[1]) + " – " + d(days[2]);
+    document.getElementById("eta-dates").textContent = range;
+    document.querySelectorAll("[data-eta-faq]").forEach(function (el) { el.textContent = "Order today and it should arrive between " + range + "."; });
+  }
+
+  // Which questions people open tells us which worries cost sales.
+  document.querySelectorAll(".faq details").forEach(function (det) {
+    det.addEventListener("toggle", function () {
+      if (det.open && window.pdEvent) window.pdEvent("faq_opened", { question: det.querySelector("summary").textContent.trim() });
+    });
+  });
+
   window.pdTrack("ViewContent", { value: price, currency: cfg.currency, content_ids: [PRODUCT_ID], content_type: "product" });
 
   var sticky = document.getElementById("sticky-buy");
