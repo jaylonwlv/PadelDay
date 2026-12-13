@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Track your order | Good Finds Daily</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script src="/config.js"></script>
+<script src="/pixel.js"></script>
+<script src="/analytics.js"></script>
+<style>
+  body { padding-bottom: 0; }
+  .track { max-width: 640px; margin: 0 auto; padding: 56px 20px 80px; }
+  .track h1 { font-family: var(--display); font-weight: 600; font-size: clamp(40px, 8vw, 64px); line-height: 0.98; letter-spacing: -1.5px; margin: 0 0 14px; }
+  .track > p { color: var(--muted); max-width: 48ch; }
+  .track-form { display: flex; gap: 10px; margin: 24px 0 8px; }
+  .track-form input { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 14px 18px; border: 2px solid var(--ink); border-radius: var(--radius-pill); background: #fff; color: var(--ink); }
+  .track-form input:focus { outline: 3px solid var(--lime); outline-offset: 2px; }
+  .track-form .buy-button { width: auto; flex: none; padding-left: 24px; padding-right: 24px; }
+  .card { margin-top: 28px; padding: 26px 24px; background: #fff; border: 2px solid var(--ink); border-radius: 28px; }
+  .card[hidden], .note[hidden] { display: none; }
+  .status-big { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.05; margin: 0; }
+  .status-sub { color: var(--muted); margin: 6px 0 0; }
+  .status-num { font-size: 13px; color: var(--muted); margin: 0 0 10px; letter-spacing: 0.3px; word-break: break-all; }
+  .timeline { list-style: none; margin: 24px 0 0; padding: 0; }
+  .timeline li { position: relative; padding: 0 0 22px 44px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: #D9DAD4; }
+  .timeline li:last-child::before { display: none; }
+  .timeline li.done::before { background: var(--ink); }
+  .dot { position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #C9CAC4; background: #fff; display: grid; place-items: center; font-size: 15px; font-weight: 700; }
+  .done .dot { background: var(--lime); border-color: var(--ink); }
+  .current .dot { border-color: var(--ink); background: #fff; }
+  .current .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(0.55); opacity: 0.5; } }
+  @media (prefers-reduced-motion: reduce) { .current .dot::after { animation: none; } }
+  .step-title { font-weight: 700; display: block; padding-top: 3px; }
+  .step-date { color: var(--muted); font-size: 15px; }
+  .todo .step-title { color: var(--muted); font-weight: 500; }
+  .est { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; background: var(--paper); border: 1px solid #C9CAC4; border-radius: var(--radius-pill); padding: 1px 8px; margin-left: 6px; vertical-align: 1px; color: var(--muted); }
+  .carrier-link { display: inline-block; margin-top: 22px; font-weight: 700; color: var(--ink); }
+  .note { margin-top: 28px; padding: 22px 24px; background: var(--lime); border: 2px solid var(--ink); border-radius: 28px; }
+  .note strong { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.1; display: block; }
+  .note p { margin: 8px 0 0; color: var(--ink); }
+  .help { margin-top: 28px; color: var(--muted); font-size: 15px; }
+  @media (max-width: 480px) { .track-form { flex-direction: column; } .track-form .buy-button { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Good Finds Daily home">
+    <img src="/logo-icon.svg" alt="" width="34" height="34">
+    <span>good finds daily</span>
+  </a>
+</header>
+<main class="track">
+  <h1>Where's my order?</h1>
+  <p>Enter the tracking number from your shipping email.</p>
+
+  <form class="track-form" id="track-form" autocomplete="off">
+    <label class="visually-hidden" for="track-input">Tracking number</label>
+    <input id="track-input" name="n" placeholder="Tracking number" spellcheck="false" autocapitalize="characters" required>
+    <button class="buy-button" type="submit">Track</button>
+  </form>
+
+  <section class="card" id="result" hidden aria-live="polite">
+    <p class="status-num" id="r-num"></p>
+    <p class="status-big" id="r-status"></p>
+    <p class="status-sub" id="r-sub"></p>
+    <ol class="timeline" id="r-timeline"></ol>
+    <a class="carrier-link" id="r-carrier" href="#" target="_blank" rel="noopener">See every carrier scan &rarr;</a>
+  </section>
+
+  <section class="note" id="not-found" hidden aria-live="polite">
+    <strong>We can't find that one yet.</strong>
+    <p>Tracking numbers usually show up here within a day of your shipping email. Double-check the number, or <a data-email href="mailto:">email us</a> and we'll look it up for you.</p>
+  </section>
+
+  <p class="help">Something not right? <a data-email href="mailto:">Email us</a> and a real person will reply within 1–2 business days. Every order is covered by our <a href="/policies">arrival promise</a>.</p>
+</main>
+
+<script>
+(function () {
+  var cfg = window.PADEL_DAY || {};
+  document.querySelectorAll("[data-email]").forEach(function (a) {
+    if (cfg.contactEmail) a.href = "mailto:" + cfg.contactEmail;
+  });
+
+  var form = document.getElementById("track-form");
+  var input = document.getElementById("track-input");
+  var result = document.getElementById("result");
+  var notFound = document.getElementById("not-found");
+  var data = null;
+
+  // Typical door-to-door time once a parcel has shipped, in days.
+  var EST_MIN = 6, EST_MAX = 11;
+
+  function clean(s) { return (s || "").replace(/[\s-]/g, "").toUpperCase(); }
+
+  function parseDay(s) {
+    if (!s) return null;
+    var p = s.split("-").map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function fmt(d) { return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+  function fmtLong(d) { return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); }
+
+  function sha256(text) {
+    var bytes = new TextEncoder().encode(text);
+    return crypto.subtle.digest("SHA-256", bytes).then(function (buf) {
+      return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    });
+  }
+
+  function loadData() {
+    if (data) return Promise.resolve(data);
+    return fetch("/tracking.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .catch(function () { return {}; })
+      .then(function (d) { data = d || {}; return data; });
+  }
+
+  function step(state, title, date, estimated) {
+    var li = document.createElement("li");
+    li.className = state;
+    var dot = document.createElement("span");
+    dot.className = "dot";
+    if (state === "done") dot.textContent = "✓";
+    var t = document.createElement("span");
+    t.className = "step-title";
+    t.textContent = title;
+    li.appendChild(dot);
+    li.appendChild(t);
+    if (date) {
+      var d = document.createElement("span");
+      d.className = "step-date";
+      d.textContent = date;
+      if (estimated) {
+        var tag = document.createElement("span");
+        tag.className = "est";
+        tag.textContent = "Estimated";
+        d.appendChild(tag);
+      }
+      li.appendChild(d);
+    }
+    return li;
+  }
+
+  function render(num, entry) {
+    var shipped = parseDay(entry.shipped);
+    var delivered = parseDay(entry.delivered);
+    var ordered = parseDay(entry.ordered);
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var tl = document.getElementById("r-timeline");
+    tl.innerHTML = "";
+
+    document.getElementById("r-num").textContent = (entry.item ? entry.item + " · " : "") + num;
+    var status = document.getElementById("r-status");
+    var sub = document.getElementById("r-sub");
+
+    tl.appendChild(step("done", "Order placed", ordered ? fmtLong(ordered) : ""));
+    tl.appendChild(step("done", "Shipped", shipped ? fmtLong(shipped) : ""));
+
+    if (delivered) {
+      status.textContent = "Delivered";
+      sub.textContent = "Arrived " + fmtLong(delivered) + ". Enjoy it!";
+      tl.appendChild(step("done", "On its way", ""));
+      tl.appendChild(step("done", "Delivered", fmtLong(delivered)));
+    } else {
+      var lo = addDays(shipped, EST_MIN), hi = addDays(shipped, EST_MAX);
+      var eta = fmt(lo) + " – " + fmt(hi);
+      status.textContent = "On its way";
+      if (today > hi) {
+        sub.textContent = "This one is taking longer than usual. Check the carrier scans below, and if it still hasn't arrived soon, email us and we'll make it right.";
+      } else {
+        sub.textContent = "Expected to arrive " + eta + ".";
+      }
+      tl.appendChild(step("current", "On its way", "In transit"));
+      tl.appendChild(step("todo", "Delivered", eta, true));
+    }
+
+    document.getElementById("r-carrier").href = "https://t.17track.net/en#nums=" + encodeURIComponent(num);
+    notFound.hidden = true;
+    result.hidden = false;
+  }
+
+  function lookup(raw) {
+    var num = clean(raw);
+    if (!num) return;
+    input.value = num;
+    try { history.replaceState(null, "", "/track?n=" + encodeURIComponent(num)); } catch (e) {}
+    Promise.all([loadData(), sha256(num)]).then(function (r) {
+      var entry = r[0][r[1]];
+      if (entry && entry.shipped) {
+        render(num, entry);
+        if (window.pdEvent) window.pdEvent("track_viewed", { found: true, delivered: !!entry.delivered });
+      } else {
+        result.hidden = true;
+        notFound.hidden = false;
+        if (window.pdEvent) window.pdEvent("track_viewed", { found: false });
+      }
+    });
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); lookup(input.value); });
+
+  var n = new URLSearchParams(location.search).get("n");
+  if (n) lookup(n);
+})();
+</script>
+</body>
+</html>
