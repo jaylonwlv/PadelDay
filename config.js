@@ -8,10 +8,10 @@ window.PADEL_DAY = {
   // colorLinks: optional, one Payment Link per color, e.g. { pine: "https://buy.stripe.com/..." }. Used before link when set.
   ocarina: {
     price: 29,
-    link: "",
+    link: "https://buy.stripe.com/4gM7sL6VY55Fd6leXw8k805",
     colorLinks: {},
     // 2-pack: its own Stripe Payment Link at the bundle price. The option stays hidden until link is set.
-    bundle: { price: 49, link: "" },
+    bundle: { price: 49, link: "https://buy.stripe.com/6oU3cvfsu2XxaYdbLk8k806" },
   },
 
   // Grip Club subscription: fresh overgrips on a schedule. The section stays hidden until link is set.
