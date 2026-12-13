@@ -247,3 +247,18 @@ a { color: inherit; }
 .shop-card p { margin: 0; color: var(--muted); }
 .shop-card .card-price { color: var(--ink); font-weight: 700; margin-top: 6px; }
 .shop-card .badge { display: inline-block; background: var(--lime); color: var(--ink); font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: var(--radius-pill); margin-bottom: 4px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.packs { border: 0; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
+.packs[hidden], .finish[hidden] { display: none; }
+.pack {
+  position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center;
+  padding: 14px 18px; border: 2px solid #D5D6D0; border-radius: 20px; background: #fff; cursor: pointer;
+}
+.pack input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pack:has(input:checked) { border-color: var(--ink); background: #FBFDEB; }
+.pack:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pack-name { font-weight: 700; }
+.pack-price { font-family: var(--display); font-weight: 600; font-size: 22px; }
+.pack-note { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
+.pack-save { display: inline-block; margin-left: 6px; background: var(--lime); font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: var(--radius-pill); vertical-align: 2px; }
+.pack-save[hidden] { display: none; }

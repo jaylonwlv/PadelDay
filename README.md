@@ -59,4 +59,9 @@ Each Stripe payment shows the customer's shipping address. Place the AliExpress 
 
 - `/` is the ocarina page (`index.html`, `ocarina.js`). Its price and Stripe link live under `ocarina` in `config.js`. `/ocarina` and the old `/tote` redirect to it.
 
-**Ocarina checkout:** in Stripe, create a product "12-hole ocarina" at the price in `config.js` and a Payment Link for it. Under the link's options add a custom field "Finish" as a dropdown (Pine, Walnut, Black & gold, Pearl white, Blue floral) so you know which one to order, set the after-payment redirect to `https://www.goodfindsdaily.shop/thank-you?session_id={CHECKOUT_SESSION_ID}`, and paste the link into `ocarina.link`.
+**Ocarina checkout:** in Stripe, create two Payment Links, both with the after-payment redirect `https://www.goodfindsdaily.shop/thank-you?session_id={CHECKOUT_SESSION_ID}`:
+
+- "12-hole ocarina" at `ocarina.price` ($29). Paste it into `ocarina.link`.
+- "12-hole ocarina 2-pack" at `ocarina.bundle.price` ($49). Paste it into `ocarina.bundle.link`. The 2-pack option appears on the page once this is set.
+
+The finish(es) the buyer picked are sent as the checkout's client reference ID (`pine`, or `pine_black-gold` for a 2-pack). Find it on the payment in the Stripe Dashboard before ordering from the supplier.

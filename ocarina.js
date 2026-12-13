@@ -1,8 +1,10 @@
-// Ocarina page: finish picker, gallery, checkout and Pixel events.
+// Ocarina page: 1 or 2-pack, finish picker(s), gallery, checkout and Pixel events.
 (function () {
   var cfg = window.PADEL_DAY || {};
   var oc = cfg.ocarina || {};
+  var bundle = oc.bundle || {};
   var price = Number(oc.price || 0);
+  var bundlePrice = Number(bundle.price || 0);
   var fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: cfg.currency || "USD" });
   function money(n) { return fmt.format(n).replace(/\.00$/, ""); }
   var PRODUCT_ID = "ocarina-12";
@@ -13,7 +15,8 @@
     { id: "white", name: "Pearl white", swatch: "#F4F4F6", img: "/images/ocarina-white.jpg", alt: "White ocarina" },
     { id: "blue-floral", name: "Blue floral", swatch: "radial-gradient(circle,#2B4FA8 0 34%,#fff 37%)", img: "/images/ocarina-blue.jpg", alt: "White ocarina with a blue floral pattern" }
   ];
-  var color = COLORS[0];
+  var picks = [COLORS[0], COLORS[1]];
+  var qty = 1;
 
   document.querySelectorAll("[data-shipping]").forEach(function (el) { el.textContent = cfg.shippingTime; });
   document.querySelectorAll("[data-email]").forEach(function (el) { el.href = "mailto:" + cfg.contactEmail; });
@@ -28,42 +31,76 @@
   }
   thumbs.forEach(function (t) { t.addEventListener("click", function () { showPhoto(t.dataset.src, t.dataset.alt); }); });
 
-  // Finish picker
-  var row = document.getElementById("swatch-row");
   var buyButton = document.getElementById("buy-button");
   var msg = document.getElementById("checkout-msg");
-  function linkFor(c) { return (oc.colorLinks || {})[c.id] || oc.link || ""; }
-  function pick(c, show) {
-    color = c;
-    document.getElementById("color-name").textContent = c.name;
-    document.getElementById("sticky-color").textContent = "Ocarina, " + c.name;
-    row.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.id === c.id ? "true" : "false"); });
-    buyButton.href = linkFor(c) || "#";
-    buyButton.textContent = "Get the ocarina – " + money(price);
-    msg.hidden = true;
-    if (show) showPhoto(c.img, c.alt);
+
+  // The finish(es) go to Stripe as the client reference ID, e.g. "pine" or "pine_walnut".
+  function checkoutUrl() {
+    var base = qty === 2 ? bundle.link : ((oc.colorLinks || {})[picks[0].id] || oc.link);
+    if (!base) return "";
+    var ref = (qty === 2 ? [picks[0].id, picks[1].id] : [picks[0].id]).join("_");
+    return base + (base.indexOf("?") < 0 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(ref);
   }
-  COLORS.forEach(function (c) {
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "finish-dot"; b.dataset.id = c.id;
-    b.setAttribute("aria-label", c.name); b.title = c.name;
-    b.style.background = c.swatch;
-    b.addEventListener("click", function () { pick(c, true); });
-    row.appendChild(b);
-  });
-  pick(color, false);
+  function total() { return qty === 2 ? bundlePrice : price; }
+  function refresh() {
+    document.getElementById("color-name").textContent = picks[0].name;
+    document.getElementById("color-name-2").textContent = picks[1].name;
+    document.getElementById("finish-label-1").textContent = qty === 2 ? "First finish" : "Finish";
+    document.getElementById("finish-2").hidden = qty !== 2;
+    document.querySelectorAll("[data-price]").forEach(function (el) { el.textContent = money(total()); });
+    document.getElementById("sticky-color").textContent = qty === 2 ? "2 ocarinas" : "Ocarina, " + picks[0].name;
+    buyButton.textContent = (qty === 2 ? "Get both – " : "Get the ocarina – ") + money(total());
+    buyButton.href = checkoutUrl() || "#";
+    msg.hidden = true;
+  }
+
+  // Finish pickers: one, or two for the 2-pack
+  function buildRow(rowId, slot) {
+    var row = document.getElementById(rowId);
+    COLORS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "finish-dot"; b.dataset.id = c.id;
+      b.setAttribute("aria-label", c.name); b.title = c.name;
+      b.style.background = c.swatch;
+      b.addEventListener("click", function () {
+        picks[slot] = c;
+        row.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.id === c.id ? "true" : "false"); });
+        showPhoto(c.img, c.alt);
+        refresh();
+      });
+      b.setAttribute("aria-pressed", picks[slot].id === c.id ? "true" : "false");
+      row.appendChild(b);
+    });
+  }
+  buildRow("swatch-row", 0);
+  buildRow("swatch-row-2", 1);
+
+  // 1 or 2: the 2-pack only shows once its Stripe link is set
+  if (bundle.link && bundlePrice) {
+    var packs = document.getElementById("packs");
+    packs.hidden = false;
+    document.querySelector('[data-pack-price="1"]').textContent = money(price);
+    document.querySelector('[data-pack-price="2"]').textContent = money(bundlePrice);
+    var save = price * 2 - bundlePrice;
+    document.getElementById("pack-save").textContent = "Save " + money(save);
+    document.getElementById("pack-save").hidden = save <= 0;
+    packs.querySelectorAll("input").forEach(function (r) {
+      r.addEventListener("change", function () { qty = Number(r.value); refresh(); });
+    });
+  }
+  refresh();
 
   buyButton.addEventListener("click", function (e) {
-    var url = linkFor(color);
+    var url = checkoutUrl();
     if (!url) {
       e.preventDefault();
       msg.textContent = "Checkout isn't connected yet. Add the ocarina's Stripe Payment Link in config.js.";
       msg.hidden = false;
       return;
     }
-    var order = { type: "ocarina", value: price, ids: [PRODUCT_ID], n: 1, color: color.id };
+    var order = { type: "ocarina", value: total(), ids: [PRODUCT_ID], n: qty, finishes: picks.slice(0, qty).map(function (c) { return c.id; }) };
     try { sessionStorage.setItem("pd_order", JSON.stringify(order)); } catch (err) {}
-    var event = { value: price, currency: cfg.currency, content_ids: [PRODUCT_ID], content_type: "product", num_items: 1 };
+    var event = { value: total(), currency: cfg.currency, content_ids: [PRODUCT_ID], content_type: "product", num_items: qty };
     window.pdTrack("AddToCart", event);
     window.pdTrack("InitiateCheckout", event);
     if (window.pdTrackingOn && !(e.metaKey || e.ctrlKey || e.shiftKey)) {

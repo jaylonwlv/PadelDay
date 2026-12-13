@@ -3,12 +3,15 @@
 // ─────────────────────────────────────────────────────────────
 window.PADEL_DAY = {
   // The ocarina (the homepage). Price shown on the page; it must match Stripe.
-  // link: one Stripe Payment Link for every color (add a "Color" dropdown custom field to it in Stripe).
+  // link: one Stripe Payment Link for every finish. The finish the buyer picked is sent to Stripe as the
+  // checkout's "client reference ID" (e.g. "pine" or "pine_walnut"), shown on the payment in the Stripe Dashboard.
   // colorLinks: optional, one Payment Link per color, e.g. { pine: "https://buy.stripe.com/..." }. Used before link when set.
   ocarina: {
-    price: 34,
+    price: 29,
     link: "",
     colorLinks: {},
+    // 2-pack: its own Stripe Payment Link at the bundle price. The option stays hidden until link is set.
+    bundle: { price: 49, link: "" },
   },
 
   // Grip Club subscription: fresh overgrips on a schedule. The section stays hidden until link is set.
