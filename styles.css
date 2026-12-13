@@ -290,3 +290,8 @@ a { color: inherit; }
 .promise-band ul { padding-left: 20px; display: grid; gap: 10px; }
 @media (min-width: 860px) { .first-song { grid-template-columns: 1fr 420px; } }
 .tab-notes > span { white-space: nowrap; }
+.pack[hidden] { display: none; }
+.pack-all { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.pack-all .pack-note { color: #C9CAC4; }
+.pack-all .pack-save { color: var(--ink); }
+.pack-all:has(input:checked) { background: var(--ink); box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--lime); }

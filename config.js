@@ -12,6 +12,8 @@ window.PADEL_DAY = {
     colorLinks: {},
     // 2-pack: its own Stripe Payment Link at the bundle price. The option stays hidden until link is set.
     bundle: { price: 49, link: "https://buy.stripe.com/6oU3cvfsu2XxaYdbLk8k806" },
+    // "I want them all": one of each finish. Hidden until link is set.
+    all: { price: 119, link: "https://buy.stripe.com/bJe7sLa8a2Xx1nD8z88k807" },
   },
 
   // Grip Club subscription: fresh overgrips on a schedule. The section stays hidden until link is set.

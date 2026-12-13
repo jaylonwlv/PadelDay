@@ -63,5 +63,6 @@ Each Stripe payment shows the customer's shipping address. Place the AliExpress 
 
 - "12-hole ocarina" at `ocarina.price` ($29). Paste it into `ocarina.link`.
 - "12-hole ocarina 2-pack" at `ocarina.bundle.price` ($49). Paste it into `ocarina.bundle.link`. The 2-pack option appears on the page once this is set.
+- "12-hole ocarina: all 5 finishes" at `ocarina.all.price` ($119), in `ocarina.all.link`. Shows as "I want them all"; its client reference ID is `all-five`.
 
 The finish(es) the buyer picked are sent as the checkout's client reference ID (`pine`, or `pine_black-gold` for a 2-pack). Find it on the payment in the Stripe Dashboard before ordering from the supplier.

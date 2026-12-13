@@ -5,6 +5,8 @@
   var bundle = oc.bundle || {};
   var price = Number(oc.price || 0);
   var bundlePrice = Number(bundle.price || 0);
+  var all = oc.all || {};
+  var allPrice = Number(all.price || 0);
   var fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: cfg.currency || "USD" });
   function money(n) { return fmt.format(n).replace(/\.00$/, ""); }
   var PRODUCT_ID = "ocarina-12";
@@ -36,20 +38,21 @@
 
   // The finish(es) go to Stripe as the client reference ID, e.g. "pine" or "pine_walnut".
   function checkoutUrl() {
-    var base = qty === 2 ? bundle.link : ((oc.colorLinks || {})[picks[0].id] || oc.link);
+    var base = qty === 5 ? all.link : qty === 2 ? bundle.link : ((oc.colorLinks || {})[picks[0].id] || oc.link);
     if (!base) return "";
-    var ref = (qty === 2 ? [picks[0].id, picks[1].id] : [picks[0].id]).join("_");
+    var ref = qty === 5 ? "all-five" : (qty === 2 ? [picks[0].id, picks[1].id] : [picks[0].id]).join("_");
     return base + (base.indexOf("?") < 0 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(ref);
   }
-  function total() { return qty === 2 ? bundlePrice : price; }
+  function total() { return qty === 5 ? allPrice : qty === 2 ? bundlePrice : price; }
   function refresh() {
     document.getElementById("color-name").textContent = picks[0].name;
     document.getElementById("color-name-2").textContent = picks[1].name;
     document.getElementById("finish-label-1").textContent = qty === 2 ? "First finish" : "Finish";
     document.getElementById("finish-2").hidden = qty !== 2;
+    document.getElementById("finish-1").hidden = qty === 5;
     document.querySelectorAll("[data-price]").forEach(function (el) { el.textContent = money(total()); });
-    document.getElementById("sticky-color").textContent = qty === 2 ? "2 ocarinas" : "Ocarina, " + picks[0].name;
-    buyButton.textContent = (qty === 2 ? "Get both – " : "Get the ocarina – ") + money(total());
+    document.getElementById("sticky-color").textContent = qty === 5 ? "All 5 finishes" : qty === 2 ? "2 ocarinas" : "Ocarina, " + picks[0].name;
+    buyButton.textContent = (qty === 5 ? "I want them all – " : qty === 2 ? "Get both – " : "Get the ocarina – ") + money(total());
     buyButton.href = checkoutUrl() || "#";
     msg.hidden = true;
   }
@@ -85,9 +88,15 @@
     var save = price * 2 - bundlePrice;
     document.getElementById("pack-save").textContent = "Save " + money(save);
     document.getElementById("pack-save").hidden = save <= 0;
+    if (all.link && allPrice) {
+      document.getElementById("pack-all").hidden = false;
+      document.querySelector('[data-pack-price="5"]').textContent = money(allPrice);
+      document.getElementById("pack-save-5").textContent = "Save " + money(price * 5 - allPrice);
+    }
     packs.querySelectorAll("input").forEach(function (r) {
       r.addEventListener("change", function () {
         qty = Number(r.value); refresh();
+        if (qty === 5) showPhoto("/images/ocarina-group.jpg", "All five ocarina finishes together");
         window.pdEvent && window.pdEvent("pack_chosen", { pack: qty });
       });
     });
@@ -102,7 +111,7 @@
       msg.hidden = false;
       return;
     }
-    var order = { type: "ocarina", value: total(), ids: [PRODUCT_ID], n: qty, finishes: picks.slice(0, qty).map(function (c) { return c.id; }) };
+    var order = { type: "ocarina", value: total(), ids: [PRODUCT_ID], n: qty, finishes: qty === 5 ? COLORS.map(function (c) { return c.id; }) : picks.slice(0, qty).map(function (c) { return c.id; }) };
     try { sessionStorage.setItem("pd_order", JSON.stringify(order)); } catch (err) {}
     var event = { value: total(), currency: cfg.currency, content_ids: [PRODUCT_ID], content_type: "product", num_items: qty };
     window.pdTrack("AddToCart", event);
