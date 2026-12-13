@@ -1,4 +1,4 @@
-# Padel Day store
+# Good Finds Daily store
 
 A one-product static site for Vercel. Checkout runs on Stripe Payment Links, and ad tracking on the Meta Pixel. No build step and no dependencies.
 
@@ -23,12 +23,12 @@ On the Payment Link:
 
 - Turn on **Collect customers' addresses** (shipping address, United States only) so you know where to send the bag.
 - Under **After payment**, choose **Don't show confirmation page** and redirect to:
-  `https://padelday.shop/thank-you?session_id={CHECKOUT_SESSION_ID}`
+  `https://goodfindsdaily.shop/thank-you?session_id={CHECKOUT_SESSION_ID}`
   The `{CHECKOUT_SESSION_ID}` part is filled in by Stripe and lets the page count each purchase once.
 
 Paste it into `stripeLinks.bag` in `config.js`.
 
-**Grip Club:** create a product "Grip Club – 10 overgrips every 2 months" with a recurring price of $18 billed every 2 months, and a Payment Link for it. Collect the shipping address and phone number, and add a custom dropdown field "Grip color" (White, Black, Mixed). Redirect to `https://padelday.shop/thank-you?item=grips&session_id={CHECKOUT_SESSION_ID}` so the thank-you page shows the subscription message and sends Meta a `Subscribe` event instead of `Purchase`. Paste it into `gripClub.link`. Then turn on the customer portal (Settings > Billing > Customer portal), copy its login link into `manageSubscriptionLink`, and order each subscriber's next box from the supplier about 2 weeks before it renews.
+**Grip Club:** create a product "Grip Club – 10 overgrips every 2 months" with a recurring price of $18 billed every 2 months, and a Payment Link for it. Collect the shipping address and phone number, and add a custom dropdown field "Grip color" (White, Black, Mixed). Redirect to `https://goodfindsdaily.shop/thank-you?item=grips&session_id={CHECKOUT_SESSION_ID}` so the thank-you page shows the subscription message and sends Meta a `Subscribe` event instead of `Purchase`. Paste it into `gripClub.link`. Then turn on the customer portal (Settings > Billing > Customer portal), copy its login link into `manageSubscriptionLink`, and order each subscriber's next box from the supplier about 2 weeks before it renews.
 
 
 
@@ -39,7 +39,7 @@ Either:
 - **Dashboard:** push this folder to a GitHub repo, then import it at vercel.com/new. Framework preset: **Other**. No build command, output directory is the root.
 - **CLI:** run `npx vercel` in this folder, then `npx vercel --prod`.
 
-The live domain is `padelday.shop` (Project > Settings > Domains). Point ads and the Stripe redirect URLs at it, not the `vercel.app` address, so the thank-you page can read the order.
+The live domain is `goodfindsdaily.shop` (with `padelday.shop` redirecting to it) (Project > Settings > Domains). Point ads and the Stripe redirect URLs at it, not the `vercel.app` address, so the thank-you page can read the order.
 
 ## 4. Before running ads
 

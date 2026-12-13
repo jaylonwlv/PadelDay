@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// Padel Day store settings. This is the only file you need to edit.
+// Good Finds Daily store settings. This is the only file you need to edit.
 // ─────────────────────────────────────────────────────────────
 window.PADEL_DAY = {
   // Price shown on the page. Must match the price in your Stripe Payment Links.
