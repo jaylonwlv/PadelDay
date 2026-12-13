@@ -32,7 +32,7 @@ window.PADEL_DAY = {
   metaPixelId: "1815248366151803",
 
   // Shipping estimate shown on the page, e.g. "7–14 business days".
-  shippingTime: "14–21 days",
+  shippingTime: "7–14 days",
 
   // Where customers can reach you.
   contactEmail: "jaylonw.lv@gmail.com",
