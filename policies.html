@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/styles.css">
 <script src="/config.js"></script>
 <script src="/pixel.js"></script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script src="/analytics.js"></script>
 <style>
   body { padding-bottom: 0; }
   .policy { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
@@ -68,7 +68,7 @@
   <ul>
     <li><strong>Order details:</strong> your name, email address, shipping address, phone number if you give one, and what you bought. You enter these at checkout.</li>
     <li><strong>Payment details:</strong> handled entirely by Stripe, our payment processor. We never see or store your full card number.</li>
-    <li><strong>Browsing information:</strong> we use the Meta Pixel, which may set cookies and collect information such as your device, browser, the pages you view, and actions like starting checkout or completing a purchase.</li>
+    <li><strong>Browsing information:</strong> we use PostHog analytics, which records how visitors use this site (pages viewed, clicks, and anonymized session recordings), and the Meta Pixel, which may set cookies and collect information such as your device, browser, the pages you view, and actions like starting checkout or completing a purchase.</li>
     <li><strong>Messages:</strong> anything you send us by email.</li>
   </ul>
   <h3>How we use it</h3>
@@ -79,7 +79,7 @@
     <li>To prevent fraud and meet legal and tax requirements.</li>
   </ul>
   <h3>Who we share it with</h3>
-  <p>We share only what each service needs to do its job: Stripe (payments), our supplier and shipping carriers (your name and shipping address, to deliver your order), Meta (ad measurement through the Pixel), and Vercel (which hosts this site). We don't sell your personal information.</p>
+  <p>We share only what each service needs to do its job: Stripe (payments), our supplier and shipping carriers (your name and shipping address, to deliver your order), Meta (ad measurement through the Pixel), PostHog (site analytics), and Vercel (which hosts this site). We don't sell your personal information.</p>
   <h3>How long we keep it</h3>
   <p>We keep order records for as long as we need them for tax, accounting, and legal purposes, usually up to 7 years. We keep emails only as long as needed to help you.</p>
   <h3>Your choices and rights</h3>

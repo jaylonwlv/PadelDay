@@ -67,6 +67,7 @@
         row.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.id === c.id ? "true" : "false"); });
         showPhoto(c.img, c.alt);
         refresh();
+        window.pdEvent && window.pdEvent("finish_picked", { finish: c.id, slot: slot + 1 });
       });
       b.setAttribute("aria-pressed", picks[slot].id === c.id ? "true" : "false");
       row.appendChild(b);
@@ -85,7 +86,10 @@
     document.getElementById("pack-save").textContent = "Save " + money(save);
     document.getElementById("pack-save").hidden = save <= 0;
     packs.querySelectorAll("input").forEach(function (r) {
-      r.addEventListener("change", function () { qty = Number(r.value); refresh(); });
+      r.addEventListener("change", function () {
+        qty = Number(r.value); refresh();
+        window.pdEvent && window.pdEvent("pack_chosen", { pack: qty });
+      });
     });
   }
   refresh();
