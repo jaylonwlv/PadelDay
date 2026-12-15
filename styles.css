@@ -331,3 +331,16 @@ a { color: inherit; }
 .finish-grid-3 .finish-name { font-size: 13px; }
 .packs-2 { grid-template-columns: repeat(2, 1fr); }
 .legal-note { max-width: 820px; margin: 0 auto; padding: 0 20px 40px; font-size: 13px; color: var(--muted); }
+
+/* Shop page */
+.shop { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+.shop h1 { font-family: var(--display); font-weight: 600; font-size: 40px; margin: 0 0 20px; }
+.shop-grid { display: grid; gap: 18px; }
+@media (min-width: 700px) { .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; } }
+.shop-card { display: grid; gap: 6px; padding: 12px 12px 16px; background: #fff; border: 2px solid var(--ink); border-radius: 24px; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.shop-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 16px; margin-bottom: 6px; }
+.shop-card-name { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.15; }
+.shop-card-meta { color: var(--muted); }
+.shop-card-meta strong { color: var(--ink); }
+.shop-card-cta { margin-top: 8px; justify-self: start; background: var(--ink); color: var(--lime); font-weight: 700; padding: 10px 18px; border-radius: var(--radius-pill); }
+.shop-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }

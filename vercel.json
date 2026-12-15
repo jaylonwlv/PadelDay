@@ -3,9 +3,9 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/ocarina",
+      "source": "/cat-paws",
       "destination": "/",
-      "permanent": true
+      "permanent": false
     },
     {
       "source": "/tote",
