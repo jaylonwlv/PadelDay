@@ -63,6 +63,8 @@
   var item = params.get("item");
   var stored = null;
   try { stored = JSON.parse(sessionStorage.getItem("pd_order")); } catch (e) {}
+  // Each product can carry its own delivery estimate (the cat paws ship slower than the ocarina).
+  if (stored && stored.shipping) document.querySelectorAll("[data-shipping]").forEach(function (el) { el.textContent = stored.shipping; });
   // The Stripe redirect says ?item=grips for Grip Club sign-ups; the stored order is the backup.
   var isDrop = item === "grips" || (!item && stored && stored.type === "subscription");
 

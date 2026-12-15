@@ -16,6 +16,15 @@ window.PADEL_DAY = {
     all: { price: 119, link: "https://buy.stripe.com/bJe7sLa8a2Xx1nD8z88k807" },
   },
 
+  // Cat paw thumb grips for Switch 2 (/cat-paws). One pair = 2 caps.
+  // The color(s) picked go to Stripe as the client reference ID, e.g. "pink" or "pink_mint".
+  catPaws: {
+    price: 14.99,
+    link: "https://buy.stripe.com/9B600j0xA2Xx2rH5mW8k808",
+    twoPairs: { price: 24.99, link: "https://buy.stripe.com/cNibJ1eoqcy75DTbLk8k809" },
+    shippingTime: "10–20 days", // slower than the ocarina; shown on its page and its thank-you page
+  },
+
   // Grip Club subscription: fresh overgrips on a schedule. The section stays hidden until link is set.
   // name is what the site calls it everywhere; keep it the same as the Stripe product name.
   gripClub: {

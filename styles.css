@@ -320,3 +320,14 @@ a { color: inherit; }
 .packs .pack-name { font-size: 15px; }
 .packs .pack-price { font-size: 20px; }
 .packs .pack-save { margin: 2px 0 0; font-size: 11px; padding: 2px 7px; }
+
+/* Cat paws page */
+.gallery-main-white { background: #fff; }
+.gallery-main-white img { object-fit: contain; }
+.price-unit { color: var(--muted); font-size: 16px; }
+.fits-badge { margin: -8px 0 22px; padding: 10px 14px; background: var(--lime); border-radius: 16px; font-size: 15px; }
+.step-num { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 4px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 700; vertical-align: 1px; }
+.finish-grid-3 { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.finish-grid-3 .finish-name { font-size: 13px; }
+.packs-2 { grid-template-columns: repeat(2, 1fr); }
+.legal-note { max-width: 820px; margin: 0 auto; padding: 0 20px 40px; font-size: 13px; color: var(--muted); }
