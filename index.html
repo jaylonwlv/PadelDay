@@ -50,26 +50,23 @@
 
       <p class="price"><span data-price>$29</span></p>
 
-      <fieldset class="packs" id="packs" hidden>
-        <legend class="visually-hidden">How many</legend>
-        <label class="pack"><input type="radio" name="pack" value="1" checked><span class="pack-name">1 ocarina</span><span class="pack-price" data-pack-price="1">$29</span></label>
-        <label class="pack"><input type="radio" name="pack" value="2"><span class="pack-name">2 ocarinas <span class="pack-save" id="pack-save">Save $9</span></span><span class="pack-price" data-pack-price="2">$49</span><span class="pack-note">One to keep, one to gift. Or play duets.</span></label>
-        <label class="pack pack-all" id="pack-all" hidden><input type="radio" name="pack" value="5"><span class="pack-name">I want them all <span class="pack-save" id="pack-save-5">Save $26</span></span><span class="pack-price" data-pack-price="5">$119</span><span class="pack-note">One of every finish. A set for the shelf, or five gifts done at once.</span></label>
+      <fieldset class="finish" id="finish">
+        <legend id="finish-legend">Pick your finish: <strong id="finish-picked">Pine</strong></legend>
+        <div class="finish-grid" id="finish-grid"></div>
+        <p class="finish-hint" id="finish-hint" hidden>Tap two finishes, or the same one twice for a matching pair.</p>
       </fieldset>
 
-      <fieldset class="finish" id="finish-1">
-        <legend><span id="finish-label-1">Finish</span>: <strong id="color-name">Pine</strong></legend>
-        <div class="finish-row" id="swatch-row"></div>
-      </fieldset>
-      <fieldset class="finish" id="finish-2" hidden>
-        <legend>Second finish: <strong id="color-name-2">Walnut</strong></legend>
-        <div class="finish-row" id="swatch-row-2"></div>
+      <fieldset class="packs" id="packs" hidden>
+        <legend class="pack-legend">How many?</legend>
+        <label class="pack"><input type="radio" name="pack" value="1" checked><span class="pack-name">1</span><span class="pack-price" data-pack-price="1">$29</span></label>
+        <label class="pack"><input type="radio" name="pack" value="2"><span class="pack-name">2</span><span class="pack-price" data-pack-price="2">$49</span><span class="pack-save" id="pack-save">Save $9</span></label>
+        <label class="pack" id="pack-all" hidden><input type="radio" name="pack" value="5"><span class="pack-name">All 5</span><span class="pack-price" data-pack-price="5">$119</span><span class="pack-save" id="pack-save-5">Save $26</span></label>
       </fieldset>
 
       <a class="buy-button" id="buy-button" href="#">Get the ocarina – $29</a>
       <p class="checkout-msg" id="checkout-msg" role="status" hidden></p>
 
-      <p class="eta" id="eta">Order today, arrives <strong id="eta-dates">in <span data-shipping>7–14 days</span></strong>. Free tracked shipping.</p>
+      <p class="eta" id="eta">Free tracked shipping. Delivers by <strong id="eta-dates"><span data-shipping>7–14 days</span></strong>.</p>
       <p class="holiday-note" id="holiday-note" hidden><strong>Gifting for Dec 25?</strong> Delivery isn't guaranteed by Christmas.</p>
 
       <ul class="promises">

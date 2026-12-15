@@ -231,6 +231,7 @@ a { color: inherit; }
 .kicker { margin: 0 0 8px; font-weight: 700; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
 .finish { border: 0; padding: 0; margin: 0 0 24px; }
 .finish legend { padding: 0; margin-bottom: 12px; font-size: 15px; }
+.finish { margin-bottom: 20px; }
 .finish-row { display: flex; gap: 12px; flex-wrap: wrap; }
 .finish-dot {
   width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer;
@@ -298,3 +299,24 @@ a { color: inherit; }
 
 .holiday-note { margin: 12px 0 0; padding: 10px 14px; background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; font-size: 15px; }
 .holiday-note[hidden] { display: none; }
+
+/* ---------- simplified picker: photo tiles + compact quantity row ---------- */
+.finish-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.finish-tile, .pack { -webkit-tap-highlight-color: transparent; }
+.finish-tile { position: relative; display: grid; gap: 4px; justify-items: center; padding: 6px 4px 8px; border: 2px solid #D5D6D0; border-radius: 16px; background: #fff; cursor: pointer; font: inherit; color: var(--ink); }
+.finish-tile:disabled { cursor: default; }
+.finish-tile[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink) inset; background: #FBFDEB; }
+.finish-tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.finish-img { display: block; width: 100%; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #fff; }
+.finish-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.finish-name { font-size: 12px; font-weight: 700; line-height: 1.15; text-align: center; }
+.finish-count { display: none; position: absolute; top: -8px; right: -6px; background: var(--ink); color: var(--lime); font-size: 12px; font-weight: 700; border-radius: var(--radius-pill); padding: 2px 7px; }
+.finish-tile.is-double .finish-count { display: block; }
+.finish-hint { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.finish-hint[hidden] { display: none; }
+.packs { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pack-legend { padding: 0; margin: 0 0 4px; font-size: 15px; float: left; width: 100%; grid-column: 1 / -1; }
+.packs .pack { grid-template-columns: 1fr; align-content: start; justify-items: center; text-align: center; gap: 2px; padding: 12px 6px; }
+.packs .pack-name { font-size: 15px; }
+.packs .pack-price { font-size: 20px; }
+.packs .pack-save { margin: 2px 0 0; font-size: 11px; padding: 2px 7px; }

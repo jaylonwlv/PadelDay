@@ -11,13 +11,14 @@
   function money(n) { return fmt.format(n).replace(/\.00$/, ""); }
   var PRODUCT_ID = "ocarina-12";
   var COLORS = [
-    { id: "pine", name: "Pine", swatch: "#E6CFA0", img: "/images/ocarina-pine.jpg", alt: "Pine finish ocarina" },
-    { id: "walnut", name: "Walnut", swatch: "#7A5236", img: "/images/ocarina-walnut.jpg", alt: "Walnut finish ocarina" },
-    { id: "black-gold", name: "Black & gold", swatch: "linear-gradient(135deg,#17181A 55%,#C9A646)", img: "/images/ocarina-black.jpg", alt: "Black and gold ocarina" },
-    { id: "white", name: "Pearl white", swatch: "#F4F4F6", img: "/images/ocarina-white.jpg", alt: "White ocarina" },
-    { id: "blue-floral", name: "Blue floral", swatch: "radial-gradient(circle,#2B4FA8 0 34%,#fff 37%)", img: "/images/ocarina-blue.jpg", alt: "White ocarina with a blue floral pattern" }
+    { id: "pine", name: "Pine", tile: "/images/finish-pine.jpg", img: "/images/ocarina-pine.jpg", alt: "Pine finish ocarina" },
+    { id: "walnut", name: "Walnut", tile: "/images/finish-walnut.jpg", img: "/images/ocarina-walnut.jpg", alt: "Walnut finish ocarina" },
+    { id: "black-gold", name: "Black & gold", tile: "/images/finish-black-gold.jpg", img: "/images/ocarina-black.jpg", alt: "Black and gold ocarina" },
+    { id: "white", name: "Pearl white", tile: "/images/finish-white.jpg", img: "/images/ocarina-white.jpg", alt: "White ocarina" },
+    { id: "blue-floral", name: "Blue floral", tile: "/images/finish-blue-floral.jpg", img: "/images/ocarina-blue.jpg", alt: "White ocarina with a blue floral pattern" }
   ];
-  var picks = [COLORS[0], COLORS[1]];
+  // picks[0] is the single choice; for a 2-pack, picks holds both (can be the same finish twice).
+  var picks = [COLORS[0], COLORS[0]];
   var qty = 1;
 
   document.querySelectorAll("[data-shipping]").forEach(function (el) { el.textContent = cfg.shippingTime; });
@@ -44,42 +45,52 @@
     return base + (base.indexOf("?") < 0 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(ref);
   }
   function total() { return qty === 5 ? allPrice : qty === 2 ? bundlePrice : price; }
+  function chosen() { return qty === 5 ? COLORS : qty === 2 ? picks : [picks[0]]; }
+  function pickedText() {
+    if (qty === 5) return "";
+    if (qty === 2) return picks[0] === picks[1] ? picks[0].name + " \u00d7 2" : picks[0].name + " + " + picks[1].name;
+    return picks[0].name;
+  }
+
+  // Finish tiles: one picker for 1, 2 or all 5
+  var grid = document.getElementById("finish-grid");
+  var tiles = COLORS.map(function (c) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "finish-tile"; b.dataset.id = c.id;
+    b.innerHTML = '<span class="finish-img"><img alt="" width="360" height="360" loading="lazy"></span><span class="finish-name"></span><span class="finish-count" aria-hidden="true">\u00d72</span>';
+    b.querySelector("img").src = c.tile;
+    b.querySelector(".finish-name").textContent = c.name;
+    b.addEventListener("click", function () {
+      if (qty === 5) return;
+      if (qty === 2) picks = [picks[1], c]; else picks = [c, c];
+      showPhoto(c.img, c.alt);
+      refresh();
+      window.pdEvent && window.pdEvent("finish_picked", { finish: c.id, pack: qty });
+    });
+    grid.appendChild(b);
+    return { el: b, c: c };
+  });
+
   function refresh() {
-    document.getElementById("color-name").textContent = picks[0].name;
-    document.getElementById("color-name-2").textContent = picks[1].name;
-    document.getElementById("finish-label-1").textContent = qty === 2 ? "First finish" : "Finish";
-    document.getElementById("finish-2").hidden = qty !== 2;
-    document.getElementById("finish-1").hidden = qty === 5;
+    var sel = chosen();
+    tiles.forEach(function (t) {
+      var n = sel.filter(function (c) { return c === t.c; }).length;
+      t.el.setAttribute("aria-pressed", n ? "true" : "false");
+      t.el.classList.toggle("is-double", n === 2);
+      t.el.disabled = qty === 5;
+      t.el.setAttribute("aria-label", t.c.name + (n === 2 ? ", 2 selected" : ""));
+    });
+    document.getElementById("finish-legend").firstChild.textContent = qty === 5 ? "Every finish included" : qty === 2 ? "Pick your 2: " : "Pick your finish: ";
+    document.getElementById("finish-picked").textContent = pickedText();
+    document.getElementById("finish-hint").hidden = qty !== 2;
     document.querySelectorAll("[data-price]").forEach(function (el) { el.textContent = money(total()); });
-    document.getElementById("sticky-color").textContent = qty === 5 ? "All 5 finishes" : qty === 2 ? "2 ocarinas" : "Ocarina, " + picks[0].name;
-    buyButton.textContent = (qty === 5 ? "I want them all – " : qty === 2 ? "Get both – " : "Get the ocarina – ") + money(total());
+    document.getElementById("sticky-color").textContent = qty === 5 ? "All 5 ocarinas" : qty === 2 ? "2 ocarinas" : "Ocarina, " + picks[0].name;
+    buyButton.textContent = (qty === 5 ? "Get all 5 – " : qty === 2 ? "Get both – " : "Get the ocarina – ") + money(total());
     buyButton.href = checkoutUrl() || "#";
     msg.hidden = true;
   }
 
-  // Finish pickers: one, or two for the 2-pack
-  function buildRow(rowId, slot) {
-    var row = document.getElementById(rowId);
-    COLORS.forEach(function (c) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "finish-dot"; b.dataset.id = c.id;
-      b.setAttribute("aria-label", c.name); b.title = c.name;
-      b.style.background = c.swatch;
-      b.addEventListener("click", function () {
-        picks[slot] = c;
-        row.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.id === c.id ? "true" : "false"); });
-        showPhoto(c.img, c.alt);
-        refresh();
-        window.pdEvent && window.pdEvent("finish_picked", { finish: c.id, slot: slot + 1 });
-      });
-      b.setAttribute("aria-pressed", picks[slot].id === c.id ? "true" : "false");
-      row.appendChild(b);
-    });
-  }
-  buildRow("swatch-row", 0);
-  buildRow("swatch-row-2", 1);
-
-  // 1 or 2: the 2-pack only shows once its Stripe link is set
+  // How many: the 2-pack and set of 5 only show once their Stripe links are set
   if (bundle.link && bundlePrice) {
     var packs = document.getElementById("packs");
     packs.hidden = false;
@@ -95,7 +106,9 @@
     }
     packs.querySelectorAll("input").forEach(function (r) {
       r.addEventListener("change", function () {
-        qty = Number(r.value); refresh();
+        qty = Number(r.value);
+        if (qty !== 2) picks = [picks[1], picks[1]];
+        refresh();
         if (qty === 5) showPhoto("/images/ocarina-all-five.jpg", "All five ocarina finishes together");
         window.pdEvent && window.pdEvent("pack_chosen", { pack: qty });
       });
@@ -122,17 +135,17 @@
     }
   });
 
-  // Real delivery window from today, e.g. "Dec 20 – Dec 27", based on the shipping estimate in config.js.
+  // "Delivers by" uses the latest date in the shipping estimate from config.js.
   var days = String(cfg.shippingTime || "").match(/(\d+)\D+(\d+)/);
   if (days) {
-    var d = function (n) { var x = new Date(); x.setDate(x.getDate() + Number(n)); return x.toLocaleDateString("en-US", { month: "short", day: "numeric" }); };
-    var range = d(days[1]) + " – " + d(days[2]);
-    document.getElementById("eta-dates").textContent = range;
+    var day = function (n, opts) { var x = new Date(); x.setDate(x.getDate() + Number(n)); return x.toLocaleDateString("en-US", opts); };
+    document.getElementById("eta-dates").textContent = day(days[2], { weekday: "short", month: "short", day: "numeric" });
+    var range = day(days[1], { month: "short", day: "numeric" }) + " \u2013 " + day(days[2], { month: "short", day: "numeric" });
+    document.querySelectorAll("[data-eta-faq]").forEach(function (el) { el.textContent = "Order today and it should arrive between " + range + "."; });
     // Only while the latest delivery date could land after Christmas.
     var now = new Date(), xmas = new Date(now.getFullYear(), 11, 25);
     var latest = new Date(); latest.setDate(latest.getDate() + Number(days[2]));
     if (now < xmas && latest > xmas) document.getElementById("holiday-note").hidden = false;
-    document.querySelectorAll("[data-eta-faq]").forEach(function (el) { el.textContent = "Order today and it should arrive between " + range + "."; });
   }
 
   // Which questions people open tells us which worries cost sales.
