@@ -27,6 +27,14 @@
   document.querySelectorAll("[data-email]").forEach(function (el) { el.href = "mailto:" + cfg.contactEmail; });
 
   var mainImage = document.getElementById("main-image");
+  var thumbs = document.querySelectorAll(".thumb");
+  var note = document.getElementById("gallery-note");
+  function showPhoto(src, alt, noteText) {
+    mainImage.src = src; mainImage.alt = alt;
+    thumbs.forEach(function (t) { t.classList.toggle("is-active", t.dataset.src === src); });
+    if (note) { note.textContent = noteText || ""; note.hidden = !noteText; }
+  }
+  thumbs.forEach(function (t) { t.addEventListener("click", function () { showPhoto(t.dataset.src, t.dataset.alt, t.dataset.note); }); });
   var buyButton = document.getElementById("buy-button");
   var msg = document.getElementById("checkout-msg");
 
@@ -52,8 +60,7 @@
     b.querySelector(".finish-name").textContent = c.name;
     b.addEventListener("click", function () {
       picks = qty === 2 ? [picks[1], c] : [c, c];
-      mainImage.src = "/images/paws-" + c.id + "-lg.jpg";
-      mainImage.alt = c.name + " cat paw thumb grip";
+      showPhoto("/images/paws-" + c.id + "-lg.jpg", c.name + " cat paw thumb grip");
       refresh();
       window.pdEvent && window.pdEvent("finish_picked", { product: PRODUCT_ID, finish: c.id, pack: qty });
     });
