@@ -31,7 +31,7 @@
     var props = { site: "goodfindsdaily", email: email, source: new URLSearchParams(location.search).get("utm_source") || document.referrer || "direct", $set: { email: email }, $set_once: { first_drop_signup: new Date().toISOString() } };
     if (anon && typeof anon === "string" && anon !== email) props.$anon_distinct_id = anon;
 
-    fetch("/ingest/i/v0/e/", {
+    fetch("/ingest/i/v0/e", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ api_key: KEY, event: "drop_signup", distinct_id: email, properties: props }),
