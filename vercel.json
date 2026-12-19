@@ -1,16 +1,14 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/ingest/static/:path*", "destination": "https://us-assets.i.posthog.com/static/:path*" },
+    { "source": "/ingest/:path*", "destination": "https://us.i.posthog.com/:path*" }
+  ],
   "redirects": [
-    {
-      "source": "/cat-paws",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/tote",
-      "destination": "/",
-      "permanent": true
-    }
+    { "source": "/ocarina", "destination": "/", "permanent": false },
+    { "source": "/shop", "destination": "/", "permanent": false },
+    { "source": "/cat-paws", "destination": "/", "permanent": false },
+    { "source": "/tote", "destination": "/", "permanent": true }
   ]
 }
