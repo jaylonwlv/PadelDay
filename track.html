@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <script src="/config.js"></script>
 <script src="/pixel.js"></script>
@@ -16,13 +16,13 @@
 <style>
   body { padding-bottom: 0; }
   .track { max-width: 640px; margin: 0 auto; padding: 56px 20px 80px; }
-  .track h1 { font-family: var(--display); font-weight: 600; font-size: clamp(40px, 8vw, 64px); line-height: 0.98; letter-spacing: -1.5px; margin: 0 0 14px; }
+  .track h1 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 8vw, 52px); line-height: 0.98; letter-spacing: 0.5px; margin: 0 0 14px; }
   .track > p { color: var(--muted); max-width: 48ch; }
   .track-form { display: flex; gap: 10px; margin: 24px 0 8px; }
-  .track-form input { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 14px 18px; border: 2px solid var(--ink); border-radius: var(--radius-pill); background: #fff; color: var(--ink); }
+  .track-form input { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 14px 18px; border: 2px solid var(--ink); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); }
   .track-form input:focus { outline: 3px solid var(--lime); outline-offset: 2px; }
   .track-form .buy-button { width: auto; flex: none; padding-left: 24px; padding-right: 24px; }
-  .card { margin-top: 28px; padding: 26px 24px; background: #fff; border: 2px solid var(--ink); border-radius: 28px; }
+  .card { margin-top: 28px; padding: 26px 24px; background: var(--surface); border: 2px solid var(--ink); border-radius: 28px; }
   .card[hidden], .note[hidden] { display: none; }
   .status-big { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.05; margin: 0; }
   .status-sub { color: var(--muted); margin: 6px 0 0; }
@@ -30,19 +30,19 @@
   .timeline { list-style: none; margin: 24px 0 0; padding: 0; }
   .timeline li { position: relative; padding: 0 0 22px 44px; }
   .timeline li:last-child { padding-bottom: 0; }
-  .timeline li::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: #D9DAD4; }
+  .timeline li::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: var(--line); }
   .timeline li:last-child::before { display: none; }
   .timeline li.done::before { background: var(--ink); }
-  .dot { position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #C9CAC4; background: #fff; display: grid; place-items: center; font-size: 15px; font-weight: 700; }
+  .dot { position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); display: grid; place-items: center; font-size: 15px; font-weight: 700; }
   .done .dot { background: var(--lime); border-color: var(--ink); }
-  .current .dot { border-color: var(--ink); background: #fff; }
+  .current .dot { border-color: var(--ink); background: var(--surface); }
   .current .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); animation: pulse 1.6s ease-in-out infinite; }
   @keyframes pulse { 50% { transform: scale(0.55); opacity: 0.5; } }
   @media (prefers-reduced-motion: reduce) { .current .dot::after { animation: none; } }
   .step-title { font-weight: 700; display: block; padding-top: 3px; }
   .step-date { color: var(--muted); font-size: 15px; }
   .todo .step-title { color: var(--muted); font-weight: 500; }
-  .est { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; background: var(--paper); border: 1px solid #C9CAC4; border-radius: var(--radius-pill); padding: 1px 8px; margin-left: 6px; vertical-align: 1px; color: var(--muted); }
+  .est { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 1px 8px; margin-left: 6px; vertical-align: 1px; color: var(--muted); }
   .carrier-link { display: inline-block; margin-top: 22px; font-weight: 700; color: var(--ink); }
   .note { margin-top: 28px; padding: 22px 24px; background: var(--lime); border: 2px solid var(--ink); border-radius: 28px; }
   .note strong { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.1; display: block; }
@@ -57,7 +57,7 @@
     <img src="/logo-icon.svg" alt="" width="34" height="34">
     <span>good finds daily</span>
   </a>
-  <a class="header-buy" href="/">Get drop alerts</a>
+  <a class="header-buy" href="/">Drop alerts</a>
 </header>
 <main class="track">
   <h1>Where's my order?</h1>

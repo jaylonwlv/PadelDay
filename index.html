@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Good Finds Daily | Get the next drop first</title>
+<title>Good Finds Daily | Next drop incoming</title>
 <meta name="description" content="Small-batch finds, one drop at a time. Sign up and you'll hear about the next one before anyone else.">
 <meta name="facebook-domain-verification" content="j97y4r4t9zekug09rx6yu36ft6sss3" />
 <meta property="og:title" content="Good Finds Daily | Get the next drop first">
@@ -11,7 +11,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Press+Start+2P&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <script src="/config.js"></script>
 <script src="/pixel.js"></script>
@@ -27,22 +27,39 @@
 </header>
 
 <main class="drop">
-  <img class="drop-mark" src="/logo-icon.svg" alt="" width="64" height="64">
-  <p class="kicker">Next drop</p>
-  <h1>Something good is coming.</h1>
-  <p class="drop-lede">We drop one find at a time, in small batches. Sign up and you'll hear about the next one before we post it anywhere.</p>
+  <section class="cabinet" aria-label="Drop sign-up">
+    <div class="screen" id="screen">
+      <div class="hud" aria-hidden="true">
+        <div class="hp p1"><span class="hp-name">YOU</span><span class="hp-bar"><i></i></span></div>
+        <div class="timer" id="drop-timer">99</div>
+        <div class="hp p2"><span class="hp-name">THE WAIT</span><span class="hp-bar" id="wait-bar"><i id="wait-hp"></i></span></div>
+      </div>
 
-  <form class="drop-form" id="drop-form" novalidate>
-    <label class="visually-hidden" for="drop-email">Email address</label>
-    <input id="drop-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
-    <button type="submit" class="buy-button" id="drop-submit">Notify me</button>
-    <p class="drop-error" id="drop-error" role="alert" hidden></p>
-  </form>
+      <p class="round">ROUND 1</p>
+      <h1>Next drop incoming</h1>
+      <p class="drop-lede">One find at a time, in small batches. Sign up and you hear about the next one before we post it anywhere.</p>
 
-  <div class="drop-done" id="drop-done" role="status" hidden>
-    <p class="drop-done-title">You're on the list.</p>
-    <p>We'll email you when the next find drops.</p>
-  </div>
+      <form class="drop-form" id="drop-form" novalidate>
+        <label class="field-label" for="drop-email">ENTER EMAIL</label>
+        <div class="field"><input id="drop-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required></div>
+        <button type="submit" class="buy-button" id="drop-submit">Press start</button>
+        <p class="drop-error" id="drop-error" role="alert" hidden></p>
+        <p class="insert-coin" aria-hidden="true">INSERT EMAIL TO CONTINUE</p>
+      </form>
+
+      <div class="drop-done" id="drop-done" role="status" hidden>
+        <span class="ko" aria-hidden="true">K.O.</span>
+        <p class="drop-done-title">YOU'RE ON THE LIST</p>
+        <p>We'll email you when the next find drops.</p>
+        <span class="winner" aria-hidden="true">YOU WIN</span>
+      </div>
+    </div>
+
+    <div class="panel" aria-hidden="true">
+      <span class="stick"></span>
+      <span class="btns"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+    </div>
+  </section>
 
   <p class="drop-fine">No spam, just drops. Reply STOP to any email to unsubscribe. <a href="/policies#privacy">Privacy</a></p>
 </main>
